@@ -545,6 +545,61 @@ export const PROJECTS: Project[] = [
     image: "/project-shahid-nawaz.jpg",
   },
   {
+    id: "claude-design-websites",
+    title: "Websites Designed with Claude Design",
+    summary:
+      "Client websites where the first design is drafted with Claude Design, then built properly in Next.js so they load fast and stay easy to edit.",
+    description:
+      "I use Claude Design to get from a blank page to a real layout quickly, then rebuild it by hand in Next.js and Tailwind. The client reacts to something real in days, not weeks.",
+    story:
+      "Most clients can't picture a website from a written brief, and I don't blame them. So I start by designing the pages with Claude Design and show them something real in the first few days. We change it together until it feels right. Then I build it properly in Next.js, with real components, fast images and clean code that any developer can pick up later. The design stays quick and flexible, and the build stays solid.",
+    tech: ["Claude Design", "Next.js", "Tailwind CSS", "Framer Motion"],
+    status: "shipped",
+    outcome: "Delivered for client websites",
+    client: "Client websites",
+    role: "Designer & developer",
+    delivered: "Shipped",
+    category: "Client",
+    thumb: "claude-design",
+  },
+  {
+    id: "website-seo",
+    title: "Website SEO for Client Sites",
+    summary:
+      "Technical and on-page SEO for client websites, so the right people can actually find them on Google.",
+    description:
+      "Fixing what keeps a site from being found: page titles, structure, speed, sitemaps, structured data and a properly set up Google Search Console.",
+    story:
+      "A good-looking site doesn't help if nobody finds it. For each client I set up Google Search Console, tidy the titles and descriptions, fix the site structure and speed, submit the sitemap and add structured data. After that I watch what Google really shows for the site and keep improving the pages that are getting impressions. It's slow, honest work, and it adds up over time.",
+    tech: ["Google Search Console", "Technical SEO", "Structured data", "Core Web Vitals"],
+    status: "shipped",
+    outcome: "Delivered for client websites",
+    client: "Client websites",
+    role: "SEO & development",
+    delivered: "Shipped",
+    category: "Client",
+    thumb: "seo",
+    image: "/project-website-seo.jpg",
+  },
+  {
+    id: "website-aeo",
+    title: "AEO: Getting Found in AI Answers",
+    summary:
+      "Answer Engine Optimisation, so ChatGPT, Gemini and Perplexity can understand a site and quote it.",
+    description:
+      "Rewriting key pages to answer real questions directly, adding FAQ and schema markup, and making the site easy for AI crawlers to read.",
+    story:
+      "More and more people ask an AI instead of searching Google. AEO is about making sure those answers can draw on your website. I rewrite the key pages so they answer real customer questions in plain language, add FAQ and schema markup, and check that AI crawlers can read everything. It's the same website, written so both people and machines understand it.",
+    tech: ["AEO", "Schema markup", "FAQ content", "AI crawlers"],
+    status: "shipped",
+    outcome: "Delivered for client websites",
+    client: "Client websites",
+    role: "Content & development",
+    delivered: "Shipped",
+    category: "Client",
+    thumb: "aeo",
+  },
+  {
     id: "dubai-real-estate",
     title: "Dubai Real Estate AI Platform (Concept)",
     summary:
@@ -809,6 +864,9 @@ export const FEATURED_PROJECTS = [
   "ere-group",
   "shario",
   "shahid-nawaz",
+  "claude-design-websites",
+  "website-seo",
+  "website-aeo",
   "linkedin-mcp",
   "x-mcp-builder",
   "ai-chatbot",

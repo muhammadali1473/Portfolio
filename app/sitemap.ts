@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { PROJECTS } from "@/lib/constants";
+import { PLATFORM_HELP } from "@/components/portfolio/social-automation-data";
 
 /**
  * One entry per real route. Hash fragments are not separate URLs to a crawler,
@@ -27,5 +28,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
-  return [...pages, ...projects];
+  const platforms = PLATFORM_HELP.map((p) => ({
+    url: `${site.url}/automation/${p.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+  return [...pages, ...projects, ...platforms];
 }

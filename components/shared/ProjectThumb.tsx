@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SocialAutomationThumb } from "@/components/portfolio/SocialAutomationThumb";
+import { AeoMock, ClaudeDesignMock, SeoMock } from "@/components/shared/ServiceMocks";
 
 /*
  * Each project gets a bespoke branded mockup that looks like a miniature
@@ -78,6 +79,12 @@ function mockFor(slug: string, title: string) {
       return <SwipiMock title={title} />;
     case "spendwise":
       return <SpendWiseMock title={title} />;
+    case "claude-design":
+      return <ClaudeDesignMock title={title} />;
+    case "seo":
+      return <SeoMock title={title} />;
+    case "aeo":
+      return <AeoMock title={title} />;
     case "dubai-real-estate":
       return <RealEstateConceptMock title={title} />;
     case "therapy-portal":

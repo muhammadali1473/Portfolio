@@ -38,7 +38,7 @@ export function SocialAutomationSection() {
 
         {/* animated stage — icons link through to the detail page */}
         <div className="relative mt-8">
-          <AutomationDiagram iconHrefBase="/automation#" />
+          <AutomationDiagram iconHrefBase="/automation/" />
         </div>
 
         {/* CTA + tech chips */}

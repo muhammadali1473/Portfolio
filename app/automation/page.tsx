@@ -91,11 +91,11 @@ export default function AutomationPage() {
               One Claude-driven MCP hub runs LinkedIn, Instagram, Facebook, TikTok,
               X and Reddit from a single place — finding the right people, engaging
               them in your voice, and turning attention into followers and leads.
-              Tap any platform below to see exactly how it helps you grow.
+              Tap any platform to watch its workflow, from Claude to the MCP server to the leads.
             </p>
 
             <div className="relative mt-8">
-              <AutomationDiagram iconHrefBase="#" />
+              <AutomationDiagram iconHrefBase="/automation/" />
             </div>
           </section>
 
@@ -159,6 +159,14 @@ export default function AutomationPage() {
                       </li>
                     ))}
                   </ul>
+
+                  <Link
+                    href={`/automation/${p.slug}`}
+                    className="group mt-5 inline-flex items-center gap-2 bg-ink px-5 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-paper-2 transition-[padding] duration-500 hover:px-7"
+                  >
+                    Watch the {p.name.split(" ")[0]} workflow
+                    <ArrowUpRight size={13} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </Link>
 
                   <div className="mt-5 rounded-xl bg-neutral-50 p-4 ring-1 ring-black/5">
                     <p className="text-xs font-medium uppercase tracking-[0.16em] text-neutral-400">
