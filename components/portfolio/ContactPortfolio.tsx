@@ -103,23 +103,16 @@ export function ContactPortfolio() {
   }
 
   return (
-    <section id="contact" className="relative px-5 pb-16 pt-10 sm:px-10 sm:pb-24">
-      <span
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-2 -z-0 -translate-x-1/2 select-none font-[family-name:var(--font-display)] text-[14vw] font-extrabold uppercase tracking-tight text-neutral-200/60"
-      >
+    <section id="contact" className="relative pb-16 pt-2 sm:pb-24">
+      <h1 className="text-[clamp(32px,5.2vw,68px)] font-light uppercase leading-[1.05] tracking-[-0.01em] text-ink">
         Contact
-      </span>
-
-      <h1 className="relative text-center font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-neutral-900 sm:text-5xl">
-        <span className="text-neutral-400">/</span>CONTACT
       </h1>
-      <p className="relative mx-auto mt-3 max-w-lg text-center text-[15px] text-neutral-500">
+      <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-neutral-600">
         Tell me what you&apos;re building and I&apos;ll reply within a day — or
         reach me directly on any channel below.
       </p>
 
-      <div className="relative mt-12 grid grid-cols-1 gap-6 lg:grid-cols-[1.25fr_1fr]">
+      <div className="relative mt-12 grid grid-cols-1 gap-8 lg:grid-cols-[1.25fr_1fr]">
         {/* Form */}
         <motion.form
           initial={{ opacity: 0, y: 16 }}
@@ -127,7 +120,7 @@ export function ContactPortfolio() {
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6, ease: EASE }}
           onSubmit={submit}
-          className="rounded-2xl bg-white p-6 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.4)] ring-1 ring-black/5 sm:p-8"
+          className="border border-neutral-300 bg-white/60 p-6 sm:p-8"
         >
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label="Full Name *">
@@ -172,10 +165,10 @@ export function ContactPortfolio() {
                     onClick={() => toggleType(t)}
                     aria-pressed={active}
                     className={cn(
-                      "min-h-[40px] rounded-full border px-4 py-2 text-xs font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/30",
+                      "min-h-[40px] border px-4 py-2 text-[11px] font-medium uppercase tracking-[0.14em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40",
                       active
-                        ? "border-transparent bg-neutral-900 text-white"
-                        : "border-black/10 bg-neutral-50 text-neutral-600 hover:border-black/25 hover:text-neutral-900",
+                        ? "border-ink bg-ink text-paper-2"
+                        : "border-neutral-400 text-neutral-700 hover:border-ink hover:text-ink",
                     )}
                   >
                     {t}
@@ -200,7 +193,7 @@ export function ContactPortfolio() {
             <motion.div
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mt-4 flex items-start gap-2 rounded-xl border border-emerald-600/25 bg-emerald-50 px-3 py-2 text-sm text-emerald-800"
+              className="mt-4 flex items-start gap-2 border border-emerald-600/25 bg-emerald-50 px-3 py-2 text-sm text-emerald-800"
             >
               <CheckCircle2 size={16} className="mt-0.5 shrink-0" />
               <span>Got it — I&apos;ll reply within a few hours. Thanks for reaching out!</span>
@@ -210,7 +203,7 @@ export function ContactPortfolio() {
             <motion.div
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mt-4 flex items-start gap-2 rounded-xl border border-red-500/30 bg-red-50 px-3 py-2 text-sm text-red-700"
+              className="mt-4 flex items-start gap-2 border border-red-500/30 bg-red-50 px-3 py-2 text-sm text-red-700"
             >
               <AlertCircle size={16} className="mt-0.5 shrink-0" />
               <span>{error}</span>
@@ -220,7 +213,7 @@ export function ContactPortfolio() {
           <button
             type="submit"
             disabled={state === "loading"}
-            className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-neutral-900 text-sm font-semibold text-white transition-all hover:brightness-110 disabled:opacity-60 sm:w-auto sm:px-8"
+            className="mt-6 inline-flex h-14 w-full items-center justify-center gap-3 bg-ink text-[11px] font-medium uppercase tracking-[0.24em] text-paper-2 transition-[padding,background-color] duration-500 hover:bg-black disabled:opacity-60 sm:w-auto sm:px-10 sm:hover:px-12"
           >
             {state === "loading" ? (
               <Loader2 size={16} className="animate-spin" />
@@ -239,7 +232,7 @@ export function ContactPortfolio() {
           transition={{ duration: 0.6, ease: EASE, delay: 0.1 }}
           className="flex flex-col gap-3"
         >
-          <div className="rounded-2xl bg-white p-6 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.4)] ring-1 ring-black/5">
+          <div className="border border-neutral-300 bg-white/60 p-6">
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-neutral-500">
               Reach me directly
             </p>
@@ -266,7 +259,7 @@ export function ContactPortfolio() {
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div className="rounded-2xl bg-white p-4 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.4)] ring-1 ring-black/5">
+            <div className="border border-neutral-300 bg-white/60 p-4">
               <div className="flex items-center gap-2 text-xs text-neutral-500">
                 <Clock size={14} /> Response time
               </div>
@@ -274,7 +267,7 @@ export function ContactPortfolio() {
                 Usually within 2–4 hours
               </p>
             </div>
-            <div className="rounded-2xl bg-white p-4 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.4)] ring-1 ring-black/5">
+            <div className="border border-neutral-300 bg-white/60 p-4">
               <div className="flex items-center gap-2 text-xs text-neutral-500">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Status
               </div>
@@ -290,7 +283,7 @@ export function ContactPortfolio() {
 }
 
 const inputClass =
-  "w-full min-h-[44px] rounded-xl border border-black/10 bg-neutral-50 px-3.5 py-3 text-sm text-neutral-900 outline-none transition-all placeholder:text-neutral-400 focus:border-neutral-900/40 focus:bg-white focus:shadow-[0_0_0_3px_rgba(0,0,0,0.06)]";
+  "w-full min-h-[44px] border-0 border-b border-neutral-400 bg-transparent px-0.5 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-neutral-500 focus:border-ink";
 
 function Field({
   label,

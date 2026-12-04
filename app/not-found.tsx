@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Home, ArrowLeft } from "lucide-react";
-import { GradientText } from "@/components/shared/GradientText";
+import { ArrowLeft, Home } from "lucide-react";
+import { CloudBackdrop } from "@/components/portfolio/parts";
 
 export const metadata = {
   title: "Page not found",
@@ -8,42 +8,34 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <section className="relative min-h-[80vh] items-center overflow-hidden pt-28">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 grid-pattern opacity-30 mask-fade-bottom"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/3 -z-10 h-[620px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-primary opacity-[0.18] blur-3xl"
-      />
-      <div className="container flex flex-col items-center justify-center gap-6 py-24 text-center">
-        <p className="font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground">
-          Error · 404
+    <div className="font-[family-name:var(--font-display)]">
+      <CloudBackdrop />
+      <section className="mx-auto flex min-h-[80vh] max-w-[1200px] flex-col items-center justify-center px-4 py-24 text-center sm:px-6">
+        <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-neutral-500">
+          Error 404
         </p>
-        <h1 className="text-balance text-5xl font-bold tracking-tight sm:text-6xl">
-          <GradientText>Lost in the void.</GradientText>
+        <h1 className="mt-4 font-script text-[clamp(72px,16vw,200px)] font-normal leading-none text-ink">
+          Lost
         </h1>
-        <p className="max-w-lg text-balance text-lg text-muted-foreground">
-          The page you&apos;re looking for doesn&apos;t exist — or it moved and
+        <p className="mt-4 max-w-md text-[15px] leading-relaxed text-neutral-600">
+          The page you&apos;re looking for doesn&apos;t exist, or it moved and
           forgot to forward its address.
         </p>
-        <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
           <Link
             href="/"
-            aria-label="Go back to home"
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-primary px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition-all hover:-translate-y-0.5 hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+            className="group inline-flex items-center gap-3 bg-ink px-8 py-4 text-[11px] font-medium uppercase tracking-[0.24em] text-paper-2 transition-[padding,background-color] duration-500 hover:bg-black hover:px-10"
           >
-            <Home size={15} aria-hidden /> Home
+            <Home size={14} aria-hidden /> Home
           </Link>
           <Link
-            href="/#contact"
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-foreground/90 transition-all hover:border-white/30 hover:bg-white/10 hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+            href="/contact"
+            className="inline-flex items-center gap-2 border-b border-ink pb-1.5 text-[11px] font-medium uppercase tracking-[0.22em] text-ink transition-opacity hover:opacity-60"
           >
-            <ArrowLeft size={15} aria-hidden /> Contact Muhammad
+            <ArrowLeft size={14} aria-hidden /> Contact Muhammad
           </Link>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

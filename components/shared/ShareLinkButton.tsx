@@ -44,7 +44,7 @@ export function ShareLinkButton({
       onClick={onClick}
       aria-label={`Copy link to ${title}`}
       className={cn(
-        "inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-foreground/80 transition-colors hover:text-foreground",
+        "inline-flex items-center gap-1.5 border border-neutral-400 px-3 py-1.5 text-[11px] uppercase tracking-[0.18em] text-neutral-700 transition-colors hover:border-ink hover:text-ink",
         className,
       )}
     >

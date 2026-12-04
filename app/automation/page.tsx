@@ -63,35 +63,33 @@ export default function AutomationPage() {
   return (
     <div className="font-[family-name:var(--font-display)]">
       <CloudBackdrop />
-      <div className="mx-auto max-w-[1200px] px-3 py-4 sm:px-5 sm:py-6">
+      <div className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6">
         <PageCard>
           {/* Top bar */}
-          <div className="flex items-center justify-between gap-4 px-5 pt-5 sm:px-10 sm:pt-7">
+          <div className="flex items-center justify-between gap-4 pb-8 pt-2">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-neutral-800 shadow-[0_2px_10px_rgba(0,0,0,0.05)] ring-1 ring-black/5 transition-transform hover:-translate-x-0.5"
+              className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-ink transition-transform hover:-translate-x-0.5"
             >
-              <ArrowLeft size={16} /> Back
+              <ArrowLeft size={15} /> Back
             </Link>
             <AvailablePill className="hidden sm:inline-flex" />
           </div>
 
           {/* Hero */}
-          <section className="relative px-5 pb-6 pt-10 sm:px-10">
-            <span
-              aria-hidden
-              className="pointer-events-none absolute left-1/2 top-2 -z-0 -translate-x-1/2 select-none font-[family-name:var(--font-display)] text-[13vw] font-extrabold uppercase tracking-tight text-neutral-200/60"
-            >
-              Automation
-            </span>
-            <h1 className="relative text-center font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-neutral-900 sm:text-5xl">
-              <span className="text-neutral-400">/</span>AI SOCIAL AUTOMATION
+          <section className="relative pb-6">
+            <h1 className="text-[clamp(32px,5.2vw,68px)] font-light uppercase leading-[1.05] tracking-[-0.01em] text-ink">
+              AI Social
+              <span className="block font-script text-[0.9em] normal-case leading-tight text-neutral-600">
+                automation
+              </span>
             </h1>
-            <p className="relative mx-auto mt-4 max-w-2xl text-center text-[15px] leading-relaxed text-neutral-500">
+            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-neutral-600">
               One Claude-driven MCP hub runs LinkedIn, Instagram, Facebook, TikTok,
-              X and Reddit from a single place — finding the right people, engaging
+              X and Reddit from a single place, finding the right people, engaging
               them in your voice, and turning attention into followers and leads.
-              Tap any platform to watch its workflow, from Claude to the MCP server to the leads.
+              Tap any platform to watch its workflow, from Claude to the MCP server
+              to the leads.
             </p>
 
             <div className="relative mt-8">
@@ -100,15 +98,15 @@ export default function AutomationPage() {
           </section>
 
           {/* How it works */}
-          <section className="relative px-5 py-10 sm:px-10">
-            <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight text-neutral-900 sm:text-3xl">
-              <span className="text-neutral-400">/</span>HOW IT WORKS
+          <section className="relative py-12">
+            <h2 className="text-[11px] font-medium uppercase tracking-[0.3em] text-neutral-500">
+              How it works
             </h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-3">
               {HOW_IT_WORKS.map((s) => (
                 <div
                   key={s.step}
-                  className="rounded-2xl bg-white p-6 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.4)] ring-1 ring-black/5"
+                  className="border border-neutral-300 bg-white/60 p-6"
                 >
                   <span className="font-mono text-xs font-semibold tracking-[0.2em] text-amber-600">
                     {s.step}
@@ -125,16 +123,16 @@ export default function AutomationPage() {
           </section>
 
           {/* Per-platform breakdown */}
-          <section className="relative px-5 py-10 sm:px-10">
-            <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight text-neutral-900 sm:text-3xl">
-              <span className="text-neutral-400">/</span>EVERY CHANNEL, EXPLAINED
+          <section className="relative py-12">
+            <h2 className="text-[11px] font-medium uppercase tracking-[0.3em] text-neutral-500">
+              Every channel, explained
             </h2>
             <div className="mt-6 grid gap-5 lg:grid-cols-2">
               {PLATFORM_HELP.map((p) => (
                 <div
                   key={p.slug}
                   id={p.slug}
-                  className="scroll-mt-24 rounded-2xl bg-white p-6 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.4)] ring-1 ring-black/5 sm:p-7"
+                  className="scroll-mt-24 border border-neutral-300 bg-white/60 p-6 sm:p-7"
                 >
                   <div className="flex items-center gap-4">
                     <PlatformIcon slug={p.slug} />
@@ -168,7 +166,7 @@ export default function AutomationPage() {
                     <ArrowUpRight size={13} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </Link>
 
-                  <div className="mt-5 rounded-xl bg-neutral-50 p-4 ring-1 ring-black/5">
+                  <div className="mt-5 border border-neutral-300 bg-paper-2/70 p-4">
                     <p className="text-xs font-medium uppercase tracking-[0.16em] text-neutral-400">
                       How it grows you
                     </p>
@@ -182,15 +180,15 @@ export default function AutomationPage() {
           </section>
 
           {/* CTA */}
-          <section className="relative flex flex-col items-center px-5 py-16 text-center sm:py-20">
-            <h2 className="font-[family-name:var(--font-display)] text-3xl font-extrabold uppercase tracking-tight text-neutral-900 sm:text-4xl">
+          <section className="relative flex flex-col items-center py-16 text-center sm:py-24">
+            <h2 className="max-w-[18ch] text-balance text-[clamp(30px,4.4vw,56px)] font-light uppercase leading-[1.08] text-ink">
               Want this running for your brand?
             </h2>
             <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-neutral-500">
               I&apos;ll set up the hub, wire in your channels, and tune the voice and
               pacing to your audience — then it runs every day.
             </p>
-            <DarkButton href="/contact" className="mt-7 px-7 py-3.5">
+            <DarkButton href="/contact" className="mt-8 px-10 py-5">
               Start a conversation
             </DarkButton>
             <Link
