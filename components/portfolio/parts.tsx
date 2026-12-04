@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import {
+  AnimatePresence,
   motion,
   useMotionValue,
   useReducedMotion,
@@ -10,7 +11,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { useEffect, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import {
   GitHubIcon,
   LinkedInIcon,
@@ -210,43 +211,106 @@ export function PortfolioNav() {
   // Transparent over the hero so the brush streaks run underneath; gains a
   // paper background once the page scrolls so links stay readable.
   const [stuck, setStuck] = useState(false);
+  const [open, setOpen] = useState(false);
   useEffect(() => {
     const on = () => setStuck(window.scrollY > 40);
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
+  // Escape closes the phone menu; so does growing past the md breakpoint.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onResize = () => window.innerWidth >= 768 && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [open]);
+
   return (
     <motion.header
       initial={{ opacity: 0, y: -14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, ease: EASE }}
-      className={`sticky top-0 z-40 -mx-4 flex items-center justify-between gap-4 px-4 py-5 transition-colors duration-500 sm:-mx-6 sm:px-6 ${
-        stuck
+      className={`sticky top-0 z-40 -mx-4 px-4 py-4 transition-colors duration-500 sm:-mx-6 sm:px-6 sm:py-5 ${
+        stuck || open
           ? "bg-gradient-to-b from-paper via-paper/95 to-paper/0"
           : "bg-transparent"
       }`}
     >
-      <span className="font-script text-[28px] leading-none text-ink sm:hidden">
-        Muhammad Ali
-      </span>
-      <AvailablePill className="hidden sm:inline-flex" />
-      <nav className="hidden items-center gap-9 md:flex" aria-label="Primary">
-        {NAV.map((n) => (
-          <a
-            key={n.label}
-            href={n.href}
-            className="group relative inline-flex items-center gap-1.5 pb-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-ink"
+      <div className="flex items-center justify-between gap-3">
+        <span className="font-script text-[28px] leading-none text-ink sm:hidden">
+          Muhammad Ali
+        </span>
+        <AvailablePill className="hidden sm:inline-flex" />
+        <nav className="hidden items-center gap-9 md:flex" aria-label="Primary">
+          {NAV.map((n) => (
+            <a
+              key={n.label}
+              href={n.href}
+              className="group relative inline-flex items-center gap-1.5 pb-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-ink"
+            >
+              {n.label}
+              {n.meta && <span className="text-[10px] text-neutral-500">{n.meta}</span>}
+              <span className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-ink transition-transform duration-500 ease-out group-hover:scale-x-100" />
+            </a>
+          ))}
+        </nav>
+        <div className="flex items-center gap-2">
+          <DarkButton href="#contact" className="px-5 py-3 sm:px-6">
+            Let&apos;s Talk
+          </DarkButton>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="flex h-11 w-11 items-center justify-center border border-ink text-ink transition-colors hover:bg-ink hover:text-paper-2 md:hidden"
           >
-            {n.label}
-            {n.meta && <span className="text-[10px] text-neutral-500">{n.meta}</span>}
-            <span className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-ink transition-transform duration-500 ease-out group-hover:scale-x-100" />
-          </a>
-        ))}
-      </nav>
-      <DarkButton href="#contact" className="px-6 py-3">
-        Let&apos;s Talk
-      </DarkButton>
+            {open ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
+      </div>
+
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            id="mobile-menu"
+            aria-label="Mobile"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.35, ease: EASE }}
+            className="overflow-hidden md:hidden"
+          >
+            <ul className="mt-4 border-t border-neutral-300">
+              {NAV.map((n, i) => (
+                <motion.li
+                  key={n.label}
+                  initial={{ opacity: 0, x: -12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.06 + i * 0.05, duration: 0.4, ease: EASE }}
+                  className="border-b border-neutral-300"
+                >
+                  <a
+                    href={n.href}
+                    onClick={() => setOpen(false)}
+                    className="flex items-baseline justify-between py-4 text-[15px] font-medium uppercase tracking-[0.2em] text-ink"
+                  >
+                    {n.label}
+                    {n.meta && <span className="text-[11px] text-neutral-500">{n.meta}</span>}
+                  </a>
+                </motion.li>
+              ))}
+            </ul>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </motion.header>
   );
 }
