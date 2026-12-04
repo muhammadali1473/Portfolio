@@ -2,7 +2,14 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "framer-motion";
+import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import {
   GitHubIcon,
@@ -12,12 +19,13 @@ import {
 } from "@/components/shared/SocialIcons";
 import { FEATURED_PROJECTS, SERVICES } from "@/lib/constants";
 import { site } from "@/lib/site";
-import { Reveal, staggerItem, EASE } from "@/components/portfolio/motion";
+import { Reveal, EASE } from "@/components/portfolio/motion";
 
 /**
- * Building blocks for the redesigned one-page homepage: a greyscale cloudy
- * backdrop, a floating white "page card", a big outline+solid name, black pill
- * buttons, a green availability dot — all animated with framer-motion.
+ * Building blocks for the "signature" design, taken from the LinkedIn banner:
+ * greige stone ground, soft brush streaks, a faded ghost portrait, the cut-out
+ * portrait and a brush-script name. Subpages reuse CloudBackdrop / PageCard /
+ * AvailablePill / DarkButton / MiniFooter so the whole site shares one look.
  */
 
 const MotionLink = motion(Link);
@@ -26,19 +34,65 @@ export const WORK_COUNT = FEATURED_PROJECTS.length;
 export const SERVICE_COUNT = SERVICES.length;
 
 /* --------------------------------------------------------------------------- */
-/* Page card with a cursor-following spotlight                                 */
+/* Page wrapper + backdrop (kept under their old names for the subpages)        */
 /* --------------------------------------------------------------------------- */
 
-/**
- * The floating white page card. A plain container — no cursor-following tint,
- * so moving the mouse never recolours the photo, the name or anything else
- * inside it. Works identically on touch and desktop.
- */
+/** Plain content wrapper: the stone page is the surface, there is no card. */
 export function PageCard({ children }: { children: React.ReactNode }) {
+  return <div className="relative">{children}</div>;
+}
+
+/** Fixed stone ground with two faint brush streaks, behind every page. */
+export function CloudBackdrop() {
   return (
-    <div className="relative overflow-hidden rounded-[28px] bg-[#f4f4f5] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.45)]">
-      {children}
+    <div
+      aria-hidden
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-paper"
+    >
+      <BrushDefs />
+      <svg
+        className="absolute -left-[10%] top-0 h-[85%] w-[70%] opacity-60"
+        viewBox="0 0 700 700"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M-40 560 L 300 90 L 520 120 L 170 660 Z"
+          fill="#D8CEB9"
+          filter="url(#brush-rough)"
+        />
+      </svg>
+      <svg
+        className="absolute -right-[8%] top-[6%] h-[45%] w-[40%] opacity-40"
+        viewBox="0 0 400 300"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M40 30 L 420 10 L 390 280 L 90 250 Z"
+          fill="#CFC4AD"
+          filter="url(#brush-rough)"
+        />
+      </svg>
     </div>
+  );
+}
+
+/** Dry-brush edge filter shared by every streak on the page. */
+function BrushDefs() {
+  return (
+    <svg width="0" height="0" className="absolute" aria-hidden>
+      <defs>
+        <filter id="brush-rough" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.012 0.18"
+            numOctaves="3"
+            seed="4"
+            result="n"
+          />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="46" />
+        </filter>
+      </defs>
+    </svg>
   );
 }
 
@@ -49,18 +103,18 @@ export function PageCard({ children }: { children: React.ReactNode }) {
 export function AvailablePill({ className = "" }: { className?: string }) {
   return (
     <span
-      className={`inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-[13px] font-medium text-neutral-800 shadow-[0_2px_10px_rgba(0,0,0,0.06)] ring-1 ring-black/5 ${className}`}
+      className={`inline-flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.22em] text-neutral-600 ${className}`}
     >
       <span className="relative flex h-2 w-2">
-        <span className="absolute inset-0 animate-ping rounded-full bg-green-500 opacity-70" />
-        <span className="relative h-2 w-2 rounded-full bg-green-500" />
+        <span className="absolute inset-0 animate-ping rounded-full bg-ink opacity-30" />
+        <span className="relative h-2 w-2 rounded-full bg-ink" />
       </span>
       Available for New Project
     </span>
   );
 }
 
-/** Solid black pill button with a hover/tap micro-interaction. */
+/** Solid ink button; the padding widens on hover, like a pen pressing in. */
 export function DarkButton({
   href,
   children,
@@ -72,15 +126,13 @@ export function DarkButton({
   external?: boolean;
   className?: string;
 }) {
-  const cls = `group inline-flex items-center gap-2 rounded-full bg-neutral-900 px-6 py-3 text-sm font-medium text-white ${className}`;
-  const hover = { scale: 1.04 };
-  const tap = { scale: 0.96 };
+  const cls = `group inline-flex items-center gap-3 bg-ink px-8 py-4 text-[11px] font-medium uppercase tracking-[0.24em] text-paper-2 transition-[padding,background-color] duration-500 hover:bg-black hover:px-10 ${className}`;
   const inner = (
     <>
       {children}
       <ArrowUpRight
-        size={16}
-        className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+        size={14}
+        className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
       />
     </>
   );
@@ -90,45 +142,56 @@ export function DarkButton({
       target="_blank"
       rel="noopener noreferrer"
       className={cls}
-      whileHover={hover}
-      whileTap={tap}
+      whileTap={{ scale: 0.97 }}
     >
       {inner}
     </motion.a>
   ) : (
-    <MotionLink href={href} className={cls} whileHover={hover} whileTap={tap}>
+    <MotionLink href={href} className={cls} whileTap={{ scale: 0.97 }}>
       {inner}
     </MotionLink>
   );
 }
 
-/* --------------------------------------------------------------------------- */
-/* Cloudy backdrop                                                             */
-/* --------------------------------------------------------------------------- */
-
-export function CloudBackdrop() {
+/** Small underlined text link, used as the quiet secondary action. */
+export function TextLink({
+  href,
+  children,
+}: {
+  href: string;
+  children: React.ReactNode;
+}) {
   return (
-    <div
-      aria-hidden
-      className="pointer-events-none fixed inset-0 -z-10 bg-[#b4b8ba]"
+    <a
+      href={href}
+      className="border-b border-ink pb-1.5 text-[11px] font-medium uppercase tracking-[0.22em] text-ink transition-opacity hover:opacity-60"
     >
-      {/* Real greyscale overcast-sky photo, drifting almost imperceptibly. */}
-      <motion.div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/clouds-backdrop.jpg')" }}
-        initial={{ scale: 1.08 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 18, ease: "easeOut" }}
+      {children}
+    </a>
+  );
+}
+
+/** Section label: a hairline and a wide-set caption. */
+export function SectionLabel({
+  children,
+  dark = false,
+  center = false,
+}: {
+  children: React.ReactNode;
+  dark?: boolean;
+  center?: boolean;
+}) {
+  return (
+    <p
+      className={`flex items-center gap-4 text-[11px] font-medium uppercase tracking-[0.3em] ${
+        center ? "justify-center" : ""
+      } ${dark ? "text-[#a79e8f]" : "text-neutral-500"}`}
+    >
+      <span
+        className={`h-px w-11 ${dark ? "bg-[#a79e8f]" : "bg-neutral-500"}`}
       />
-      {/* Soft vignette: keeps the edges calm and the white page-card popping. */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(130% 95% at 50% 18%, rgba(255,255,255,0.10), rgba(120,124,127,0.32) 86%)",
-        }}
-      />
-    </div>
+      {children}
+    </p>
   );
 }
 
@@ -144,35 +207,44 @@ const NAV = [
 ];
 
 export function PortfolioNav() {
+  // Transparent over the hero so the brush streaks run underneath; gains a
+  // paper background once the page scrolls so links stay readable.
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    const on = () => setStuck(window.scrollY > 40);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
   return (
     <motion.header
-      initial={{ opacity: 0, y: -16 }}
+      initial={{ opacity: 0, y: -14 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: EASE }}
-      className="flex items-center justify-between gap-4 px-5 pt-5 sm:px-8 sm:pt-7"
+      transition={{ duration: 0.7, ease: EASE }}
+      className={`sticky top-0 z-40 -mx-4 flex items-center justify-between gap-4 px-4 py-5 transition-colors duration-500 sm:-mx-6 sm:px-6 ${
+        stuck
+          ? "bg-gradient-to-b from-paper via-paper/95 to-paper/0"
+          : "bg-transparent"
+      }`}
     >
-      <span className="font-[family-name:var(--font-display)] text-base font-bold tracking-tight text-neutral-900 sm:hidden">
+      <span className="font-script text-[28px] leading-none text-ink sm:hidden">
         Muhammad Ali
       </span>
       <AvailablePill className="hidden sm:inline-flex" />
-      <nav className="hidden items-center gap-7 md:flex">
+      <nav className="hidden items-center gap-9 md:flex" aria-label="Primary">
         {NAV.map((n) => (
           <a
             key={n.label}
             href={n.href}
-            className="group relative inline-flex items-center gap-1 text-[15px] font-medium text-neutral-700 transition-colors hover:text-neutral-950"
+            className="group relative inline-flex items-center gap-1.5 pb-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-ink"
           >
             {n.label}
-            {n.meta && (
-              <span className="text-[11px] text-neutral-400 group-hover:text-neutral-500">
-                {n.meta}
-              </span>
-            )}
-            <span className="absolute -bottom-1 left-0 h-px w-0 bg-neutral-900 transition-all duration-300 group-hover:w-full" />
+            {n.meta && <span className="text-[10px] text-neutral-500">{n.meta}</span>}
+            <span className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-ink transition-transform duration-500 ease-out group-hover:scale-x-100" />
           </a>
         ))}
       </nav>
-      <DarkButton href="#contact" className="px-5 py-2.5">
+      <DarkButton href="#contact" className="px-6 py-3">
         Let&apos;s Talk
       </DarkButton>
     </motion.header>
@@ -180,7 +252,7 @@ export function PortfolioNav() {
 }
 
 /* --------------------------------------------------------------------------- */
-/* Hero                                                                        */
+/* Hero (the banner, animated)                                                 */
 /* --------------------------------------------------------------------------- */
 
 const SOCIALS = [
@@ -190,174 +262,241 @@ const SOCIALS = [
   { label: "Upwork", href: site.upwork, Icon: UpworkIcon },
 ];
 
-function SocialPill({
-  label,
-  href,
-  Icon,
-}: {
-  label: string;
-  href: string;
-  Icon: (p: { size?: number; className?: string }) => React.ReactElement;
-}) {
-  return (
-    <motion.a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      whileHover={{ x: -4, scale: 1.04 }}
-      className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-medium text-neutral-800 shadow-[0_2px_10px_rgba(0,0,0,0.05)] ring-1 ring-black/5"
-    >
-      <Icon size={15} className="text-neutral-700" />
-      {label}
-    </motion.a>
-  );
-}
-
-function RoleBlock() {
-  return (
-    <div className="max-w-xs">
-      <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-neutral-900 sm:text-[28px]">
-        Full-Stack &amp; AI Developer
-      </h2>
-      <p className="mt-2 text-[15px] leading-relaxed text-neutral-500">
-        Building AI agents, MCP servers and web apps that are clear, usable and
-        built to convert.
-      </p>
-      <DarkButton href="#contact" className="mt-5">
-        Let&apos;s collaborate
-      </DarkButton>
-    </div>
-  );
-}
-
 export function PortfolioHero() {
+  const reduce = useReducedMotion();
+  // Pointer position across the hero, -0.5 to 0.5. The cut-out and the ghost
+  // portrait move in opposite directions, which gives the layers depth.
+  const px = useMotionValue(0);
+  const py = useMotionValue(0);
+  const sx = useSpring(px, { stiffness: 90, damping: 20 });
+  const sy = useSpring(py, { stiffness: 90, damping: 20 });
+  const mainX = useTransform(sx, (v) => v * -16);
+  const mainY = useTransform(sy, (v) => v * -8);
+  const ghostX = useTransform(sx, (v) => v * 22);
+  const ghostY = useTransform(sy, (v) => v * 10);
+
+  function onMove(e: React.PointerEvent<HTMLElement>) {
+    if (reduce || e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    px.set((e.clientX - r.left) / r.width - 0.5);
+    py.set((e.clientY - r.top) / r.height - 0.5);
+  }
+  function onLeave() {
+    px.set(0);
+    py.set(0);
+  }
+
   return (
-    <section id="top" className="relative px-5 pb-10 pt-8 sm:px-8">
-      {/* Giant one-line name — first name outlined, last name solid */}
-      <motion.h1
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
-        className="select-none whitespace-nowrap text-center font-[family-name:var(--font-display)] text-[clamp(1.6rem,10vw,8rem)] font-extrabold leading-none tracking-tight"
+    <section
+      id="top"
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
+      className="relative grid min-h-0 items-center md:min-h-[640px] md:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)]"
+    >
+      {/* Brush streaks sweep in from the left */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-20 bottom-0 -left-[10vw] -right-[10vw] overflow-hidden"
       >
-        <span
-          className="text-transparent"
-          style={{ WebkitTextStroke: "2px #1a1a1a" }}
+        <BrushDefs />
+        <motion.svg
+          className="absolute inset-0 h-full w-full"
+          viewBox="0 0 1200 700"
+          preserveAspectRatio="none"
+          initial={reduce ? false : { clipPath: "inset(0 100% 0 0)" }}
+          animate={{ clipPath: "inset(0 0% 0 0)" }}
+          transition={{ duration: 2.4, delay: 0.1, ease: [0.65, 0, 0.25, 1] }}
         >
-          MUHAMMAD
-        </span>{" "}
-        <span className="text-neutral-900">ALI</span>
-      </motion.h1>
-
-      {/* Composition: portrait centered, head rising into the name; role block
-          and social rail pinned to the lower corners on desktop. */}
-      <div className="relative">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.94, y: 24 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: EASE, delay: 0.25 }}
-          className="relative z-10 -mt-[7vw] flex justify-center lg:-mt-24"
-        >
-          <Image
-            src="/hero-photo.png"
-            alt="Muhammad Ali"
-            width={620}
-            height={720}
-            priority
-            className="h-[min(56vh,520px)] w-auto object-contain grayscale transition duration-700 ease-out hover:grayscale-0"
+          <path
+            d="M-40 520 L 330 90 L 560 120 L 190 640 Z"
+            fill="#D8CEB9"
+            opacity={0.75}
+            filter="url(#brush-rough)"
           />
-        </motion.div>
-
-        {/* Desktop: absolute lower corners */}
-        <motion.div
-          initial={{ opacity: 0, x: -24 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7, ease: EASE, delay: 0.55 }}
-          className="absolute bottom-2 left-0 z-20 hidden sm:block"
+        </motion.svg>
+        <motion.svg
+          className="absolute inset-0 h-full w-full"
+          viewBox="0 0 1200 700"
+          preserveAspectRatio="none"
+          initial={reduce ? false : { clipPath: "inset(0 100% 0 0)" }}
+          animate={{ clipPath: "inset(0 0% 0 0)" }}
+          transition={{ duration: 2.8, delay: 0.5, ease: [0.65, 0, 0.25, 1] }}
         >
-          <RoleBlock />
-        </motion.div>
-        <motion.div
-          initial="hidden"
-          animate="show"
-          variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 0.6 } } }}
-          className="absolute bottom-2 right-0 z-20 hidden flex-col items-end gap-3 sm:flex"
-        >
-          {SOCIALS.map((s) => (
-            <motion.div key={s.label} variants={staggerItem}>
-              <SocialPill {...s} />
-            </motion.div>
-          ))}
-        </motion.div>
+          <path
+            d="M880 40 L 1260 20 L 1230 360 L 930 330 Z"
+            fill="#CFC4AD"
+            opacity={0.45}
+            filter="url(#brush-rough)"
+          />
+        </motion.svg>
       </div>
 
-      {/* Mobile: stacked below the portrait */}
-      <div className="mt-6 flex flex-col items-center gap-6 text-center sm:hidden">
-        <RoleBlock />
-        <div className="flex flex-wrap justify-center gap-2">
-          {SOCIALS.map((s) => (
-            <SocialPill key={s.label} {...s} />
+      {/* Ghost portrait, mirrored and faded, as on the banner */}
+      <motion.div
+        aria-hidden
+        style={{ x: ghostX, y: ghostY }}
+        className="pointer-events-none absolute bottom-0 -left-[6%] hidden h-[98%] md:block"
+      >
+        <motion.div
+          initial={reduce ? false : { opacity: 0, x: -40 }}
+          animate={{ opacity: 0.2, x: 0 }}
+          transition={{ duration: 2.6, delay: 0.3, ease: EASE }}
+          className="h-full"
+        >
+          <Image
+            src="/hero-cutout.webp"
+            alt=""
+            sizes="(min-width: 768px) 620px, 1px"
+            width={900}
+            height={945}
+            className="h-full w-auto max-w-none -scale-x-100 mix-blend-multiply grayscale contrast-[.9] [-webkit-mask-image:linear-gradient(to_bottom,#000_70%,transparent)] [mask-image:linear-gradient(to_bottom,#000_70%,transparent)]"
+          />
+        </motion.div>
+      </motion.div>
+
+      {/* Cut-out portrait */}
+      <motion.div
+        style={{ x: mainX, y: mainY }}
+        className="relative z-10 order-2 mx-auto flex w-[min(88%,470px)] items-end self-end md:order-none md:ml-[6%] md:w-[min(100%,520px)] md:justify-self-center"
+      >
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 60 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.8, delay: 0.35, ease: EASE }}
+          className="w-full"
+        >
+          <Image
+            src="/hero-cutout.webp"
+            alt="Muhammad Ali"
+            width={900}
+            height={945}
+            priority
+            sizes="(min-width: 768px) 520px, 90vw"
+            className="h-auto w-full [-webkit-mask-image:linear-gradient(to_bottom,#000_82%,transparent)] [mask-image:linear-gradient(to_bottom,#000_82%,transparent)]"
+          />
+        </motion.div>
+      </motion.div>
+
+      {/* Signature + role + contact */}
+      <div className="relative z-20 order-1 pb-3 pt-4 md:order-none md:py-6">
+        {/* The name is "written" left to right with a clip reveal */}
+        <motion.h1
+          initial={reduce ? false : { clipPath: "inset(-10% 100% -10% -6%)" }}
+          animate={{ clipPath: "inset(-10% -5% -10% -6%)" }}
+          transition={{ duration: 2.6, delay: 0.5, ease: [0.55, 0, 0.2, 1] }}
+          className="select-none whitespace-nowrap py-[0.06em] pb-[0.1em] pr-[0.1em] font-script text-[clamp(60px,15vw,120px)] md:text-[clamp(56px,7.6vw,118px)] font-normal leading-[0.95] text-ink max-[420px]:whitespace-normal"
+        >
+          Muhammad Ali
+        </motion.h1>
+
+        <motion.div
+          initial={reduce ? false : { scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 1.6, delay: 2.2, ease: EASE }}
+          className="mb-5 mt-1.5 h-px origin-left bg-ink"
+        />
+
+        {/* Original hero copy, unchanged */}
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 2.4, ease: EASE }}
+          className="max-w-sm"
+        >
+          <h2 className="text-2xl font-light tracking-[-0.01em] text-ink sm:text-[28px]">
+            Full-Stack &amp; AI Developer
+          </h2>
+          <p className="mt-3 text-[15px] leading-relaxed text-neutral-600">
+            Building AI agents, MCP servers and web apps that are clear, usable
+            and built to convert.
+          </p>
+          <DarkButton href="#contact" className="mt-6">
+            Let&apos;s collaborate
+          </DarkButton>
+        </motion.div>
+
+        <motion.ul
+          initial="hidden"
+          animate="show"
+          variants={{ show: { transition: { staggerChildren: 0.1, delayChildren: 2.8 } } }}
+          className="mt-8 flex flex-wrap gap-x-6 gap-y-3"
+        >
+          {SOCIALS.map(({ label, href, Icon }) => (
+            <motion.li
+              key={label}
+              variants={{
+                hidden: { opacity: 0, y: 10 },
+                show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
+              }}
+            >
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2.5 border-b border-transparent pb-1 text-[11px] font-medium uppercase tracking-[0.2em] text-ink transition-colors hover:border-ink"
+              >
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ink text-paper-2 transition-transform duration-500 group-hover:-rotate-[8deg] group-hover:scale-110">
+                  <Icon size={13} />
+                </span>
+                {label}
+              </a>
+            </motion.li>
           ))}
-        </div>
+        </motion.ul>
       </div>
     </section>
   );
 }
 
 /* --------------------------------------------------------------------------- */
-/* Service (big-row list)                                                      */
+/* Services (editorial rows)                                                   */
 /* --------------------------------------------------------------------------- */
 
 export function ServiceList() {
   return (
-    <section id="service" className="relative px-5 py-16 sm:px-10 sm:py-24">
-      <span
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-6 -z-0 -translate-x-1/2 select-none font-[family-name:var(--font-display)] text-[16vw] font-extrabold uppercase tracking-tight text-neutral-200/60"
-      >
-        Service
-      </span>
-
+    <section id="service" className="relative py-20 sm:py-28">
       <Reveal>
-        <h2 className="relative font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-neutral-900 sm:text-4xl">
-          <span className="text-neutral-400">/</span>SERVICE
+        <h2 className="text-[clamp(30px,4.4vw,58px)] font-light uppercase leading-[1.1] tracking-[-0.01em] text-ink">
+          <span className="font-script text-[1.2em] normal-case text-neutral-500">/</span>
+          Service
         </h2>
       </Reveal>
 
-      <div className="relative mt-10 border-y border-neutral-200">
+      <div className="mt-12 border-t border-neutral-300">
         {SERVICES.map((s, i) => (
           <motion.div
             key={s.title}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.5, ease: EASE, delay: i * 0.06 }}
-            className={i > 0 ? "border-t border-neutral-200" : ""}
+            transition={{ duration: 0.7, ease: EASE, delay: i * 0.05 }}
+            className="border-b border-neutral-300"
           >
             <Link
               href="#contact"
-              className="group relative flex items-center gap-4 py-6 sm:gap-6"
+              className="group relative grid grid-cols-[44px_1fr_auto] items-center gap-4 py-7 sm:grid-cols-[70px_1fr_auto_auto] sm:gap-6"
             >
-              <div className="min-w-0 flex-1">
-                <h3 className="font-[family-name:var(--font-display)] text-xl font-medium uppercase tracking-tight text-neutral-400 transition-colors duration-300 group-hover:text-neutral-950 sm:text-[2rem]">
+              <span className="font-script text-[26px] leading-none text-neutral-500">
+                {toRoman(i + 1)}
+              </span>
+              <div className="min-w-0">
+                <h3 className="text-[clamp(20px,2.6vw,34px)] font-light tracking-[-0.01em] text-ink transition-[padding] duration-500 ease-out group-hover:pl-3">
                   {s.title}
                 </h3>
-                <p className="mt-1 max-h-0 overflow-hidden text-sm text-neutral-500 opacity-0 transition-all duration-300 group-hover:max-h-16 group-hover:opacity-100">
+                <p className="mt-1 max-h-0 max-w-[58ch] overflow-hidden text-sm text-neutral-600 opacity-0 transition-all duration-500 group-hover:max-h-20 group-hover:pl-3 group-hover:opacity-100">
                   {s.description}
                 </p>
               </div>
-
-              {/* Service artwork — always shown, grows on hover */}
               {s.image && (
                 <div
-                  className="h-14 w-24 shrink-0 overflow-hidden rounded-xl bg-neutral-200 bg-cover bg-center ring-1 ring-black/5 grayscale transition-all duration-300 group-hover:grayscale-0 sm:h-16 sm:w-32"
+                  className="hidden h-16 w-28 shrink-0 bg-neutral-200 bg-cover bg-center grayscale transition-all duration-500 group-hover:grayscale-0 sm:block"
                   style={{ backgroundImage: `url(${s.image})` }}
                 />
               )}
-
               <ArrowUpRight
-                size={26}
-                className="shrink-0 text-neutral-300 transition-all duration-200 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-neutral-900"
+                size={24}
+                strokeWidth={1.3}
+                className="shrink-0 text-neutral-400 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-ink"
               />
             </Link>
           </motion.div>
@@ -367,32 +506,37 @@ export function ServiceList() {
   );
 }
 
+function toRoman(n: number) {
+  const map = ["", "i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"];
+  return map[n] ?? String(n);
+}
+
 /* --------------------------------------------------------------------------- */
-/* Contact CTA + compact footer                                                */
+/* Contact CTA + footer                                                        */
 /* --------------------------------------------------------------------------- */
 
 export function ContactCTA() {
   return (
     <section
       id="contact"
-      className="relative flex flex-col items-center px-5 py-24 text-center sm:py-32"
+      className="relative flex flex-col items-center py-24 text-center sm:py-36"
     >
       <Reveal>
         <AvailablePill />
       </Reveal>
       <Reveal delay={0.08}>
-        <h2 className="mt-6 font-[family-name:var(--font-display)] text-4xl font-extrabold uppercase tracking-tight text-neutral-900 sm:text-6xl">
+        <h2 className="mt-6 max-w-[16ch] text-balance text-[clamp(36px,6vw,80px)] font-light uppercase leading-[1.05] tracking-[-0.01em] text-ink">
           Have a project in mind?
         </h2>
       </Reveal>
       <Reveal delay={0.16}>
-        <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-neutral-500">
+        <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-neutral-600">
           Together, we can build something clear and impactful. Let&apos;s
           collaborate to bring your idea to life in a way that actually converts.
         </p>
       </Reveal>
       <Reveal delay={0.24}>
-        <DarkButton href="/contact" className="mt-7 px-7 py-3.5">
+        <DarkButton href="/contact" className="mt-8 px-10 py-5">
           Contact Me
         </DarkButton>
       </Reveal>
@@ -403,7 +547,7 @@ export function ContactCTA() {
 export function MiniFooter() {
   const year = new Date().getFullYear();
   return (
-    <footer className="flex flex-col items-center justify-between gap-4 border-t border-neutral-200 px-6 py-6 text-sm text-neutral-500 sm:flex-row sm:px-10">
+    <footer className="flex flex-col items-center justify-between gap-4 border-t border-neutral-300 py-6 text-[11px] uppercase tracking-[0.18em] text-neutral-500 sm:flex-row">
       <span>
         © {year} {site.name}
       </span>
@@ -415,10 +559,10 @@ export function MiniFooter() {
             target="_blank"
             rel="noopener noreferrer"
             whileHover={{ y: -3 }}
-            className="text-neutral-500 transition-colors hover:text-neutral-900"
+            className="text-neutral-500 transition-colors hover:text-ink"
             aria-label={s.label}
           >
-            <s.Icon size={17} />
+            <s.Icon size={16} />
           </motion.a>
         ))}
       </div>

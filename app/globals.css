@@ -9,14 +9,14 @@
    * dark-first values and the light-mode shim guard both went with it.
    */
   :root {
-    --background: 36 33% 91%; /* #F0EAE1 — backdrop, lightened */
-    --surface: 38 44% 96%; /* #FAF7F2 */
-    --surface-elevated: 40 60% 98%; /* #FDFBF7 */
-    --foreground: 60 4% 10%; /* #1A1A18 — the linen shirt */
-    --muted: 34 28% 85%; /* #E4DBCF */
-    --muted-foreground: 33 11% 38%; /* #6B6155 — 5.07:1 on page */
-    --border: 34 25% 82%; /* #DDD3C6 */
-    --input: 35 28% 86%; /* #E6DED3 */
+    --background: 43 31% 85%; /* #E6DFD0 — banner stone */
+    --surface: 43 38% 92%; /* #EFE9DC */
+    --surface-elevated: 44 45% 95%; /* #F6F2E9 */
+    --foreground: 30 9% 14%; /* #25221F — banner ink */
+    --muted: 41 24% 78%; /* #D8CEB9 — brush */
+    --muted-foreground: 37 10% 33%; /* #5B544A */
+    --border: 41 22% 74%; /* #C9BFAB */
+    --input: 42 28% 82%;
     --ring: 32 51% 35%; /* #875C2C — gold ink */
     --radius: 0.75rem;
     /*
@@ -34,6 +34,7 @@
   html {
     scroll-behavior: smooth;
     color-scheme: light;
+    --font-display: var(--font-sans);
   }
 
   /*
@@ -55,7 +56,7 @@
      */
     background-image: radial-gradient(
       1100px 620px at 50% -12%,
-      rgba(184, 166, 143, 0.42),
+      rgba(216, 206, 185, 0.7),
       transparent 62%
     );
   }
@@ -216,6 +217,8 @@
  * for `primary-foreground`.
  */
 .text-white { color: #fdfbf7; }
+/* Solid white pills/cards take the banner's warm paper instead of cold white. */
+.bg-white { background-color: #f4efe3; }
 
 @media (prefers-reduced-motion: reduce) {
   *,

@@ -1,6 +1,5 @@
 import {
   CloudBackdrop,
-  PageCard,
   PortfolioNav,
   PortfolioHero,
   ServiceList,
@@ -12,29 +11,27 @@ import { SocialAutomationSection } from "@/components/portfolio/SocialAutomation
 import { ExperienceClients } from "@/components/portfolio/ExperienceClients";
 
 /**
- * Redesigned one-page homepage. A soft cloudy-grey backdrop with a single
- * floating white "page card": nav → hero → selected work → service →
- * experience (client work) → contact. The global header and footer are
- * suppressed on `/` (see Navigation/Footer), so this page owns its own chrome.
- *
- * The previous section components (About, TechStack, Pricing, …) and their
- * standalone routes remain in the repo and reachable by deep link.
+ * One-page homepage in the "signature" design (taken from the LinkedIn banner):
+ * stone ground → script-signature hero → services → selected work →
+ * automation → experience (charcoal band) → contact. The page owns its own
+ * chrome; the experience band bleeds to the viewport edges, everything else
+ * sits in a centred column.
  */
 export default function HomePage() {
   return (
-    <div className="font-[family-name:var(--font-display)]">
+    <div className="overflow-x-clip">
       <CloudBackdrop />
-      <div className="mx-auto max-w-[1200px] px-3 py-4 sm:px-5 sm:py-6">
-        <PageCard>
-          <PortfolioNav />
-          <PortfolioHero />
-          <SelectedWork />
-          <SocialAutomationSection />
-          <ServiceList />
-          <ExperienceClients />
-          <ContactCTA />
-          <MiniFooter />
-        </PageCard>
+      <div className="mx-auto max-w-[1220px] px-4 sm:px-6">
+        <PortfolioNav />
+        <PortfolioHero />
+        <ServiceList />
+        <SelectedWork />
+        <SocialAutomationSection />
+      </div>
+      <ExperienceClients />
+      <div className="mx-auto max-w-[1220px] px-4 sm:px-6">
+        <ContactCTA />
+        <MiniFooter />
       </div>
     </div>
   );

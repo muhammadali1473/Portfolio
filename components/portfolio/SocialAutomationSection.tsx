@@ -13,22 +13,24 @@ import { AutomationDiagram } from "@/components/portfolio/AutomationDiagram";
  */
 export function SocialAutomationSection() {
   return (
-    <section id="automation" className="px-4 py-6 sm:px-6 sm:py-8">
+    <section id="automation" className="py-20 sm:py-28">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.7, ease: EASE }}
-        className="relative overflow-hidden rounded-[28px] px-6 py-12 sm:px-12 sm:py-16"
+        transition={{ duration: 0.8, ease: EASE }}
+        className="relative"
       >
-        {/* heading */}
-        <div className="relative flex flex-wrap items-end justify-between gap-2">
-          <h2 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-neutral-900 sm:text-4xl">
-            <span className="text-neutral-400">/</span>AUTOMATION
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <h2 className="text-[clamp(30px,4.4vw,58px)] font-light uppercase leading-[1.1] tracking-[-0.01em] text-ink">
+            <span className="font-script text-[1.2em] normal-case text-neutral-500">/</span>
+            Automation
           </h2>
-          <span className="text-sm text-amber-600">One cloud · six channels</span>
+          <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">
+            One cloud · six channels
+          </span>
         </div>
-        <p className="relative mt-3 max-w-xl text-sm leading-relaxed text-neutral-500 sm:text-base">
+        <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-neutral-600">
           A single Claude-driven MCP hub that runs LinkedIn, Instagram, Facebook,
           TikTok, X and Reddit — comments, DMs, posts and lead capture, flowing
           out from one place.
@@ -43,19 +45,19 @@ export function SocialAutomationSection() {
         <div className="relative mt-8 flex flex-col items-center gap-5">
           <Link
             href="/automation"
-            className="group inline-flex items-center gap-2 rounded-full bg-neutral-900 px-6 py-3 text-sm font-medium text-white transition-transform hover:-translate-y-0.5"
+            className="group inline-flex items-center gap-3 bg-ink px-8 py-4 text-[11px] font-medium uppercase tracking-[0.24em] text-paper-2 transition-[padding,background-color] duration-500 hover:bg-black hover:px-10"
           >
             See how the automation works
             <ArrowUpRight
-              size={16}
-              className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              size={14}
+              className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
             />
           </Link>
           <div className="flex flex-wrap justify-center gap-2">
             {["Claude", "MCP Protocol", "Python", "Unipile"].map((t) => (
               <span
                 key={t}
-                className="rounded-full bg-white px-3 py-1 text-xs font-medium text-neutral-600 ring-1 ring-black/5"
+                className="border border-neutral-300 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.16em] text-neutral-600"
               >
                 {t}
               </span>

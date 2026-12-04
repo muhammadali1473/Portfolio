@@ -36,8 +36,28 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
+        script: ["var(--font-script)", "Brush Script MT", "cursive"],
       },
       colors: {
+        // Banner palette: greige stone, brush tan, charcoal ink.
+        paper: { DEFAULT: "#E6DFD0", 2: "#EFE9DC" },
+        brush: { DEFAULT: "#D8CEB9", deep: "#CBBFA6" },
+        ink: "#25221F",
+        // Warm re-tint of Tailwind's neutral scale so every existing
+        // `text-neutral-*` / `border-neutral-*` across the site matches the banner.
+        neutral: {
+          50: "#F6F2E9",
+          100: "#EFE9DC",
+          200: "#E0D8C7",
+          300: "#C9BFAB",
+          400: "#A39A8B",
+          500: "#7D7568",
+          600: "#5B544A",
+          700: "#443F37",
+          800: "#322E28",
+          900: "#25221F",
+          950: "#171512",
+        },
         background: "hsl(var(--background))",
         surface: "hsl(var(--surface))",
         "surface-elevated": "hsl(var(--surface-elevated))",

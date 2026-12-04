@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Poppins } from "next/font/google";
+import { Montserrat, JetBrains_Mono, Mr_Dafoe } from "next/font/google";
 import { ChatWidget } from "@/components/ai/ChatWidget";
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import { ScrollProgress } from "@/components/shared/ScrollProgress";
@@ -7,8 +7,12 @@ import { ScrollToTop } from "@/components/shared/ScrollToTop";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const fontSans = Inter({
+// Montserrat carries all UI and display text (thin, wide-set capitals for labels,
+// light weights for headlines). `--font-display` is aliased to it in globals.css,
+// so every existing `font-[family-name:var(--font-display)]` picks it up.
+const fontSans = Montserrat({
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
   preload: true,
@@ -20,13 +24,12 @@ const fontMono = JetBrains_Mono({
   display: "swap",
 });
 
-// Rounded geometric display family used by the redesigned homepage (the big
-// hero name and the section headings). Loaded as a CSS variable so it only
-// applies where the homepage opts in via `font-[family-name:var(--font-display)]`.
-const fontDisplay = Poppins({
+// Brush-script signature, taken from the LinkedIn banner. Used sparingly:
+// the hero name, section accent words and numerals.
+const fontScript = Mr_Dafoe({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  variable: "--font-display",
+  weight: "400",
+  variable: "--font-script",
   display: "swap",
 });
 
@@ -87,7 +90,7 @@ export const metadata: Metadata = {
 
 // Single warm-light theme, so a single theme colour — the page background.
 export const viewport: Viewport = {
-  themeColor: "#F0EAE1",
+  themeColor: "#E6DFD0",
   width: "device-width",
   initialScale: 1,
 };
@@ -137,7 +140,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${fontSans.variable} ${fontMono.variable} ${fontDisplay.variable}`}
+      className={`${fontSans.variable} ${fontMono.variable} ${fontScript.variable}`}
       suppressHydrationWarning
     >
       {gtmEnabled && <GoogleTagManager gtmId={GTM_ID} />}
