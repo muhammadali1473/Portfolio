@@ -27,35 +27,32 @@ export default function ProjectsPage() {
   return (
     <div className="font-[family-name:var(--font-display)]">
       <CloudBackdrop />
-      <div className="mx-auto max-w-[1200px] px-3 py-4 sm:px-5 sm:py-6">
+      <div className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6">
         <PageCard>
           {/* Top bar */}
-          <div className="flex items-center justify-between gap-4 px-5 pt-5 sm:px-10 sm:pt-7">
+          <div className="flex items-center justify-between gap-4 pb-8 pt-2">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-neutral-800 shadow-[0_2px_10px_rgba(0,0,0,0.05)] ring-1 ring-black/5 transition-transform hover:-translate-x-0.5"
+              className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-ink transition-transform hover:-translate-x-0.5"
             >
-              <ArrowLeft size={16} /> Back
+              <ArrowLeft size={15} /> Back
             </Link>
             <AvailablePill className="hidden sm:inline-flex" />
           </div>
 
           {/* Heading + grid */}
-          <section className="relative px-5 pb-8 pt-10 sm:px-10">
-            <span
-              aria-hidden
-              className="pointer-events-none absolute left-1/2 top-2 -z-0 -translate-x-1/2 select-none font-[family-name:var(--font-display)] text-[14vw] font-extrabold uppercase tracking-tight text-neutral-200/60"
-            >
-              Portfolio
-            </span>
-            <h1 className="relative text-center font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-neutral-900 sm:text-5xl">
-              <span className="text-neutral-400">/</span>ALL WORK
+          <section className="relative pb-8">
+            <h1 className="flex items-start gap-2 text-[clamp(32px,5.2vw,68px)] font-light uppercase leading-[1.05] tracking-[-0.01em] text-ink">
+              All Work
+              <span aria-hidden className="mt-[0.1em] font-script text-[0.5em] normal-case leading-none text-neutral-500">
+                {PROJECTS.length}
+              </span>
             </h1>
-            <p className="relative mx-auto mt-3 max-w-lg text-center text-[15px] text-neutral-500">
-              AI agents, MCP servers, web apps, client sites and iOS apps —
+            <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-neutral-600">
+              AI agents, MCP servers, web apps, client sites and iOS apps,
               everything shipped so far.
             </p>
-            <div className="relative mt-10">
+            <div className="mt-10">
               <WorkGrid projects={PROJECTS} />
             </div>
           </section>

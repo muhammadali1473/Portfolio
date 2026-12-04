@@ -7,6 +7,7 @@ import { ArrowUpRight } from "lucide-react";
 import { CLIENT_DELIVERABLES, EXPERIENCE_CAPABILITIES } from "@/lib/constants";
 import { ProjectThumb } from "@/components/shared/ProjectThumb";
 import { EASE } from "@/components/portfolio/motion";
+import { SectionTitle } from "@/components/portfolio/parts";
 
 /**
  * Dark "/EXPERIENCE" block listing real shipped client work. Hovering a row
@@ -30,10 +31,7 @@ export function ExperienceClients() {
       />
       <div className="relative mx-auto max-w-[1220px] px-4 py-20 sm:px-6 sm:py-28">
         <div className="relative flex flex-wrap items-baseline justify-between gap-3">
-          <h2 className="text-[clamp(30px,4.4vw,58px)] font-light uppercase leading-[1.1] tracking-[-0.01em] text-paper-2">
-            <span className="font-script text-[1.2em] normal-case text-[#a79e8f]">/</span>
-            Experience
-          </h2>
+          <SectionTitle count={ROWS.length} dark>Experience</SectionTitle>
           <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#a79e8f]">
             4+ years shipping
           </span>

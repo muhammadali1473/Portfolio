@@ -18,7 +18,7 @@ import {
   XIcon,
   UpworkIcon,
 } from "@/components/shared/SocialIcons";
-import { FEATURED_PROJECTS, SERVICES } from "@/lib/constants";
+import { CLIENT_DELIVERABLES, FEATURED_PROJECTS, SERVICES } from "@/lib/constants";
 import { site } from "@/lib/site";
 import { Reveal, EASE } from "@/components/portfolio/motion";
 
@@ -211,9 +211,18 @@ export function PortfolioNav() {
   // Transparent over the hero so the brush streaks run underneath; gains a
   // paper background once the page scrolls so links stay readable.
   const [stuck, setStuck] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   useEffect(() => {
-    const on = () => setStuck(window.scrollY > 40);
+    let last = window.scrollY;
+    const on = () => {
+      const y = window.scrollY;
+      setStuck(y > 40);
+      // Slide away while reading down the page, come back on any scroll up.
+      if (y > last + 6 && y > 320) setHidden(true);
+      else if (y < last - 6) setHidden(false);
+      last = y;
+    };
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
@@ -234,12 +243,12 @@ export function PortfolioNav() {
   return (
     <motion.header
       initial={{ opacity: 0, y: -14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.7, ease: EASE }}
-      className={`sticky top-0 z-40 -mx-4 px-4 py-4 transition-colors duration-500 sm:-mx-6 sm:px-6 sm:py-5 ${
+      animate={{ opacity: 1, y: hidden && !open ? "-110%" : 0 }}
+      transition={{ duration: 0.45, ease: EASE }}
+      className={`sticky top-0 z-40 -mx-4 px-4 py-4 transition-[background-color,border-color,backdrop-filter] duration-500 sm:-mx-6 sm:px-6 sm:py-5 ${
         stuck || open
-          ? "bg-gradient-to-b from-paper via-paper/95 to-paper/0"
-          : "bg-transparent"
+          ? "border-b border-neutral-300/70 bg-paper/90 backdrop-blur-md"
+          : "border-b border-transparent bg-transparent"
       }`}
     >
       <div className="flex items-center justify-between gap-3">
@@ -369,7 +378,7 @@ export function PortfolioHero() {
           preserveAspectRatio="none"
           initial={reduce ? false : { clipPath: "inset(0 100% 0 0)" }}
           animate={{ clipPath: "inset(0 0% 0 0)" }}
-          transition={{ duration: 2.4, delay: 0.1, ease: [0.65, 0, 0.25, 1] }}
+          transition={{ duration: 1.6, delay: 0.05, ease: [0.65, 0, 0.25, 1] }}
         >
           <path
             d="M-40 520 L 330 90 L 560 120 L 190 640 Z"
@@ -384,7 +393,7 @@ export function PortfolioHero() {
           preserveAspectRatio="none"
           initial={reduce ? false : { clipPath: "inset(0 100% 0 0)" }}
           animate={{ clipPath: "inset(0 0% 0 0)" }}
-          transition={{ duration: 2.8, delay: 0.5, ease: [0.65, 0, 0.25, 1] }}
+          transition={{ duration: 1.9, delay: 0.3, ease: [0.65, 0, 0.25, 1] }}
         >
           <path
             d="M880 40 L 1260 20 L 1230 360 L 930 330 Z"
@@ -404,7 +413,7 @@ export function PortfolioHero() {
         <motion.div
           initial={reduce ? false : { opacity: 0, x: -40 }}
           animate={{ opacity: 0.2, x: 0 }}
-          transition={{ duration: 2.6, delay: 0.3, ease: EASE }}
+          transition={{ duration: 1.8, delay: 0.2, ease: EASE }}
           className="h-full"
         >
           <Image
@@ -426,7 +435,7 @@ export function PortfolioHero() {
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 60 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.8, delay: 0.35, ease: EASE }}
+          transition={{ duration: 1.3, delay: 0.2, ease: EASE }}
           className="w-full"
         >
           <Image
@@ -447,7 +456,7 @@ export function PortfolioHero() {
         <motion.h1
           initial={reduce ? false : { clipPath: "inset(-10% 100% -10% -6%)" }}
           animate={{ clipPath: "inset(-10% -5% -10% -6%)" }}
-          transition={{ duration: 2.6, delay: 0.5, ease: [0.55, 0, 0.2, 1] }}
+          transition={{ duration: 1.6, delay: 0.3, ease: [0.55, 0, 0.2, 1] }}
           className="select-none whitespace-nowrap py-[0.06em] pb-[0.1em] pr-[0.1em] font-script text-[clamp(60px,15vw,120px)] md:text-[clamp(56px,7.6vw,118px)] font-normal leading-[0.95] text-ink max-[420px]:whitespace-normal"
         >
           Muhammad Ali
@@ -456,7 +465,7 @@ export function PortfolioHero() {
         <motion.div
           initial={reduce ? false : { scaleX: 0 }}
           animate={{ scaleX: 1 }}
-          transition={{ duration: 1.6, delay: 2.2, ease: EASE }}
+          transition={{ duration: 1, delay: 1.5, ease: EASE }}
           className="mb-5 mt-1.5 h-px origin-left bg-ink"
         />
 
@@ -464,7 +473,7 @@ export function PortfolioHero() {
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 2.4, ease: EASE }}
+          transition={{ duration: 0.8, delay: 1.7, ease: EASE }}
           className="max-w-sm"
         >
           <h2 className="text-2xl font-light tracking-[-0.01em] text-ink sm:text-[28px]">
@@ -482,7 +491,7 @@ export function PortfolioHero() {
         <motion.ul
           initial="hidden"
           animate="show"
-          variants={{ show: { transition: { staggerChildren: 0.1, delayChildren: 2.8 } } }}
+          variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 2 } } }}
           className="mt-8 flex flex-wrap gap-x-6 gap-y-3"
         >
           {SOCIALS.map(({ label, href, Icon }) => (
@@ -512,6 +521,77 @@ export function PortfolioHero() {
   );
 }
 
+/** Section heading with a small script count, e.g. "SERVICE ⁶". */
+export function SectionTitle({
+  children,
+  count,
+  dark = false,
+}: {
+  children: React.ReactNode;
+  count?: number;
+  dark?: boolean;
+}) {
+  return (
+    <h2
+      className={`flex items-start gap-2 text-[clamp(30px,4.4vw,58px)] font-light uppercase leading-[1.1] tracking-[-0.01em] ${
+        dark ? "text-paper-2" : "text-ink"
+      }`}
+    >
+      {children}
+      {count !== undefined && (
+        <span
+          aria-hidden
+          className={`mt-[0.1em] font-script text-[0.5em] normal-case leading-none ${
+            dark ? "text-[#a79e8f]" : "text-neutral-500"
+          }`}
+        >
+          {count}
+        </span>
+      )}
+    </h2>
+  );
+}
+
+/* --------------------------------------------------------------------------- */
+/* Proof strip: the live client sites, named                                    */
+/* --------------------------------------------------------------------------- */
+
+const CLIENT_NAMES = CLIENT_DELIVERABLES.filter((p) => p.demoUrl).map((p) => ({
+  name: (p.client ?? p.title).split("(")[0].split("/")[0].trim(),
+  href: p.demoUrl as string,
+}));
+
+export function ClientStrip() {
+  if (CLIENT_NAMES.length === 0) return null;
+  return (
+    <Reveal>
+      <div className="flex flex-col gap-4 border-y border-neutral-300 py-6 sm:flex-row sm:items-center sm:gap-10">
+        <p className="shrink-0 text-[11px] font-medium uppercase tracking-[0.28em] text-neutral-500">
+          Live client sites
+        </p>
+        <ul className="flex flex-wrap items-center gap-x-8 gap-y-3">
+          {CLIENT_NAMES.map((c) => (
+            <li key={c.name}>
+              <a
+                href={c.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-1.5 text-[15px] font-light tracking-[-0.005em] text-ink transition-opacity hover:opacity-60"
+              >
+                {c.name}
+                <ArrowUpRight
+                  size={13}
+                  className="text-neutral-500 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Reveal>
+  );
+}
+
 /* --------------------------------------------------------------------------- */
 /* Services (editorial rows)                                                   */
 /* --------------------------------------------------------------------------- */
@@ -520,10 +600,7 @@ export function ServiceList() {
   return (
     <section id="service" className="relative py-20 sm:py-28">
       <Reveal>
-        <h2 className="text-[clamp(30px,4.4vw,58px)] font-light uppercase leading-[1.1] tracking-[-0.01em] text-ink">
-          <span className="font-script text-[1.2em] normal-case text-neutral-500">/</span>
-          Service
-        </h2>
+        <SectionTitle count={SERVICE_COUNT}>Service</SectionTitle>
       </Reveal>
 
       <div className="mt-12 border-t border-neutral-300">

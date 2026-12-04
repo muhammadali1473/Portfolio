@@ -55,13 +55,13 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <div className="font-[family-name:var(--font-display)]">
       <CloudBackdrop />
-      <div className="mx-auto max-w-[1200px] px-3 py-4 sm:px-5 sm:py-6">
-        <div className="overflow-hidden rounded-[28px] bg-[#f4f4f5] px-6 py-8 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.45)] sm:px-12 sm:py-12">
+      <div className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6">
+        <div className="py-2">
           {/* Top bar */}
           <div className="flex items-center justify-between gap-4">
             <Link
               href="/#work"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-neutral-800 shadow-[0_2px_10px_rgba(0,0,0,0.05)] ring-1 ring-black/5 transition-transform hover:-translate-x-0.5"
+              className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-ink transition-transform hover:-translate-x-0.5"
             >
               <ArrowLeft size={16} /> Back
             </Link>
@@ -75,7 +75,7 @@ export default async function ProjectPage({ params }: Props) {
                 <Tag>{project.category}</Tag>
                 {project.client && <Tag>{project.client.split("(")[0].trim()}</Tag>}
               </div>
-              <h1 className="mt-5 font-[family-name:var(--font-display)] text-4xl font-extrabold tracking-tight text-neutral-900 sm:text-6xl">
+              <h1 className="mt-5 font-[family-name:var(--font-display)] text-4xl font-light uppercase leading-[1.05] tracking-[-0.01em] text-ink sm:text-6xl">
                 {project.title.split(/[—-]/)[0].trim()}
                 <span className="ml-3 align-middle text-lg font-medium text-neutral-400 sm:text-2xl">
                   /{project.category}
@@ -93,7 +93,7 @@ export default async function ProjectPage({ params }: Props) {
                 )}
                 <Link
                   href="/contact"
-                  className="inline-flex items-center rounded-full bg-white px-6 py-3 text-sm font-medium text-neutral-800 shadow-[0_2px_10px_rgba(0,0,0,0.05)] ring-1 ring-black/5 transition-transform hover:-translate-y-0.5"
+                  className="inline-flex items-center border border-ink px-6 py-4 text-[11px] font-medium uppercase tracking-[0.22em] text-ink transition-colors hover:bg-ink hover:text-paper-2"
                 >
                   Contact Me
                 </Link>
@@ -102,7 +102,7 @@ export default async function ProjectPage({ params }: Props) {
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-medium text-neutral-800 shadow-[0_2px_10px_rgba(0,0,0,0.05)] ring-1 ring-black/5 transition-transform hover:-translate-y-0.5"
+                    className="inline-flex items-center gap-2 border border-ink px-5 py-4 text-[11px] font-medium uppercase tracking-[0.22em] text-ink transition-colors hover:bg-ink hover:text-paper-2"
                   >
                     <Github size={15} /> Code
                   </a>
@@ -110,7 +110,7 @@ export default async function ProjectPage({ params }: Props) {
                 <ShareLinkButton
                   path={`/projects/${project.id}`}
                   title={project.title}
-                  className="rounded-full bg-white px-5 py-3 text-sm text-neutral-800 shadow-[0_2px_10px_rgba(0,0,0,0.05)] ring-1 ring-black/5"
+                  className="border border-neutral-300 px-5 py-4 text-[11px] uppercase tracking-[0.22em] text-neutral-700"
                 />
               </div>
             </div>
@@ -137,7 +137,7 @@ export default async function ProjectPage({ params }: Props) {
           </div>
 
           {/* Screenshot (or the project's bespoke mockup) */}
-          <div className="mt-12 overflow-hidden rounded-2xl ring-1 ring-black/5 [&>div]:rounded-2xl [&>div]:border-0">
+          <div className="mt-12 overflow-hidden shadow-[0_30px_60px_-40px_rgba(37,34,31,0.6)] [&>div]:rounded-none [&>div]:border-0">
             <ProjectThumb
               slug={project.thumb}
               title={project.title}
@@ -162,7 +162,7 @@ export default async function ProjectPage({ params }: Props) {
 
 function Tag({ children }: { children: React.ReactNode }) {
   return (
-    <span className="rounded-full bg-white px-3.5 py-1.5 text-[13px] font-medium text-neutral-600 ring-1 ring-black/5">
+    <span className="border border-neutral-300 px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-neutral-600">
       {children}
     </span>
   );

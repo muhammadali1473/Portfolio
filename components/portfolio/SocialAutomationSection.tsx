@@ -5,6 +5,8 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { EASE } from "@/components/portfolio/motion";
 import { AutomationDiagram } from "@/components/portfolio/AutomationDiagram";
+import { SectionTitle } from "@/components/portfolio/parts";
+import { PLATFORMS } from "@/components/portfolio/social-automation-data";
 
 /**
  * Homepage showcase for the Social Media Automation (MCP) pitch. The animated
@@ -22,10 +24,7 @@ export function SocialAutomationSection() {
         className="relative"
       >
         <div className="flex flex-wrap items-end justify-between gap-2">
-          <h2 className="text-[clamp(30px,4.4vw,58px)] font-light uppercase leading-[1.1] tracking-[-0.01em] text-ink">
-            <span className="font-script text-[1.2em] normal-case text-neutral-500">/</span>
-            Automation
-          </h2>
+          <SectionTitle count={PLATFORMS.length}>Automation</SectionTitle>
           <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">
             One cloud · six channels
           </span>

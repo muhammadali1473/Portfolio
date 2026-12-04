@@ -2,6 +2,7 @@ import {
   CloudBackdrop,
   PortfolioNav,
   PortfolioHero,
+  ClientStrip,
   ServiceList,
   ContactCTA,
   MiniFooter,
@@ -24,6 +25,7 @@ export default function HomePage() {
       <div className="mx-auto max-w-[1220px] px-4 sm:px-6">
         <PortfolioNav />
         <PortfolioHero />
+        <ClientStrip />
         <ServiceList />
         <SelectedWork />
         <SocialAutomationSection />
