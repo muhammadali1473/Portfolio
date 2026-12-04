@@ -21,6 +21,7 @@ import {
 import { CLIENT_DELIVERABLES, FEATURED_PROJECTS, SERVICES } from "@/lib/constants";
 import { site } from "@/lib/site";
 import { Reveal, EASE } from "@/components/portfolio/motion";
+import { CookieSettingsButton } from "@/components/shared/CookieConsent";
 
 /**
  * Building blocks for the "signature" design, taken from the LinkedIn banner:
@@ -696,9 +697,18 @@ export function MiniFooter() {
   const year = new Date().getFullYear();
   return (
     <footer className="flex flex-col items-center justify-between gap-4 border-t border-neutral-300 py-6 text-xs sm:text-[11px] uppercase tracking-[0.18em] text-neutral-500 sm:flex-row">
-      <span>
-        © {year} {site.name}
-      </span>
+      <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1">
+        <span>
+          © {year} {site.name}
+        </span>
+        <CookieSettingsButton className="min-h-[44px] underline-offset-4 transition-colors hover:text-ink hover:underline" />
+        <Link
+          href="/privacy"
+          className="inline-flex min-h-[44px] items-center underline-offset-4 transition-colors hover:text-ink hover:underline"
+        >
+          Privacy
+        </Link>
+      </div>
       <div className="flex items-center gap-5">
         {SOCIALS.map((s) => (
           <motion.a

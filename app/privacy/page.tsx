@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
 import { site } from "@/lib/site";
 import { CloudBackdrop } from "@/components/portfolio/parts";
+import { CookieSettingsButton } from "@/components/shared/CookieConsent";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -49,18 +50,27 @@ export default function PrivacyPage() {
 
           <h2 className="mt-8 text-2xl font-light tracking-[-0.01em] text-ink">Cookies &amp; analytics</h2>
           <p className="mt-2 text-neutral-600">
-            This site uses Google Analytics 4 and Google Tag Manager, both
+            This site can use Google Analytics 4 and Google Tag Manager, both
             provided by Google, to understand how visitors use it: which pages
             are viewed, roughly where visitors are located, what device and
-            browser they use, and how they arrived. To do this they set cookies
-            in your browser and send this usage data to Google. I use the
-            results only to understand and improve the site, not to identify
-            you. These tools load on the live site only, not while I am
-            developing it.
+            browser they use, and how they arrived. They set cookies in your
+            browser and send this usage data to Google. I use the results only
+            to understand and improve the site, not to identify you.
           </p>
           <p className="mt-3 text-neutral-600">
-            You can stop this at any time by blocking cookies in your browser,
-            using a content blocker, or installing the{" "}
+            These tools are off by default. They load only after you click{" "}
+            <strong className="font-medium text-ink">Accept</strong> on the
+            cookie banner, and only on the live site. If you decline, or the
+            banner is ignored, no analytics cookies are set. If your browser
+            sends a Global Privacy Control signal, I treat it as a decline. Your
+            choice is remembered for six months and you can change it at any
+            time:{" "}
+            <CookieSettingsButton className="text-foreground underline underline-offset-4" />
+            . Choosing Decline also removes any analytics cookies already set.
+          </p>
+          <p className="mt-3 text-neutral-600">
+            You can also block cookies in your browser, use a content blocker,
+            or install the{" "}
             <a
               href="https://tools.google.com/dlpage/gaoptout"
               target="_blank"
@@ -78,8 +88,8 @@ export default function PrivacyPage() {
             >
               privacy policy
             </a>
-            . The site does not store any other preferences, and I do not use
-            fingerprinting.
+            . The only other thing this site stores in your browser is your cookie
+            choice. I do not use fingerprinting.
           </p>
 
           <h2 className="mt-8 text-2xl font-light tracking-[-0.01em] text-ink">Your rights</h2>

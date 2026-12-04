@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Montserrat, JetBrains_Mono, Mr_Dafoe } from "next/font/google";
 import { ChatWidget } from "@/components/ai/ChatWidget";
-import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
+import { CookieConsent } from "@/components/shared/CookieConsent";
 import { ScrollProgress } from "@/components/shared/ScrollProgress";
 import { ScrollToTop } from "@/components/shared/ScrollToTop";
 import { site } from "@/lib/site";
@@ -134,9 +134,9 @@ const personJsonLd = {
 // development doesn't pollute your analytics with your own page views.
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-5ZCTX5TT";
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "G-T2WHTT7P3C";
+// Analytics only loads after the visitor accepts the cookie banner, and only in
+// production builds (see CookieConsent).
 const isProd = process.env.NODE_ENV === "production";
-const gtmEnabled = isProd && Boolean(GTM_ID);
-const gaEnabled = isProd && Boolean(GA_ID);
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -145,8 +145,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${fontSans.variable} ${fontMono.variable} ${fontScript.variable}`}
       suppressHydrationWarning
     >
-      {gtmEnabled && <GoogleTagManager gtmId={GTM_ID} />}
-      {gaEnabled && <GoogleAnalytics gaId={GA_ID} />}
       <body
         className="min-h-screen bg-background font-sans text-foreground antialiased"
         suppressHydrationWarning
@@ -163,6 +161,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main-content">{children}</main>
         <ScrollToTop />
         <ChatWidget />
+        <CookieConsent gtmId={GTM_ID || undefined} gaId={GA_ID || undefined} load={isProd} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
