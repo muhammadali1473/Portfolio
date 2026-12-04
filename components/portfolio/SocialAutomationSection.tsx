@@ -25,7 +25,7 @@ export function SocialAutomationSection() {
       >
         <div className="flex flex-wrap items-end justify-between gap-2">
           <SectionTitle count={PLATFORMS.length}>Automation</SectionTitle>
-          <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">
+          <span className="text-xs sm:text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">
             One cloud · six channels
           </span>
         </div>
@@ -44,7 +44,7 @@ export function SocialAutomationSection() {
         <div className="relative mt-8 flex flex-col items-center gap-5">
           <Link
             href="/automation"
-            className="group inline-flex items-center gap-3 bg-ink px-8 py-4 text-[11px] font-medium uppercase tracking-[0.24em] text-paper-2 transition-[padding,background-color] duration-500 hover:bg-black hover:px-10"
+            className="group inline-flex items-center gap-3 bg-ink px-8 py-4 text-xs sm:text-[11px] font-medium uppercase tracking-[0.24em] text-paper-2 transition-[padding,background-color] duration-500 hover:bg-black hover:px-10"
           >
             See how the automation works
             <ArrowUpRight
@@ -56,7 +56,7 @@ export function SocialAutomationSection() {
             {["Claude", "MCP Protocol", "Python", "Unipile"].map((t) => (
               <span
                 key={t}
-                className="border border-neutral-300 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.16em] text-neutral-600"
+                className="border border-neutral-300 px-3 py-1 text-xs sm:text-[11px] font-medium uppercase tracking-[0.16em] text-neutral-600"
               >
                 {t}
               </span>

@@ -32,14 +32,14 @@ export function ExperienceClients() {
       <div className="relative mx-auto max-w-[1220px] px-4 py-20 sm:px-6 sm:py-28">
         <div className="relative flex flex-wrap items-baseline justify-between gap-3">
           <SectionTitle count={ROWS.length} dark>Experience</SectionTitle>
-          <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#a79e8f]">
+          <span className="text-xs sm:text-[11px] font-medium uppercase tracking-[0.22em] text-[#a79e8f]">
             4+ years shipping
           </span>
         </div>
 
         {/* Capability strip */}
         <div className="relative mt-10">
-          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#a79e8f]">
+          <p className="text-xs sm:text-[11px] font-medium uppercase tracking-[0.22em] text-[#a79e8f]">
             What I deliver
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -104,7 +104,7 @@ export function ExperienceClients() {
                   <p className="mt-1 text-sm text-[#a79e8f]">{r.title}</p>
                 </div>
                 <div className="flex items-center gap-3 text-right">
-                  <span className="hidden text-[11px] uppercase tracking-[0.18em] text-[#a79e8f] sm:inline">
+                  <span className="hidden text-xs sm:text-[11px] uppercase tracking-[0.18em] text-[#a79e8f] sm:inline">
                     {r.outcome.replace(/^Live at /, "")}
                   </span>
                   <ArrowUpRight

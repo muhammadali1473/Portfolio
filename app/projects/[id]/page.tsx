@@ -61,7 +61,7 @@ export default async function ProjectPage({ params }: Props) {
           <div className="flex items-center justify-between gap-4">
             <Link
               href="/#work"
-              className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-ink transition-transform hover:-translate-x-0.5"
+              className="inline-flex items-center gap-2 text-xs sm:text-[11px] font-medium uppercase tracking-[0.2em] text-ink transition-transform hover:-translate-x-0.5"
             >
               <ArrowLeft size={16} /> Back
             </Link>
@@ -93,7 +93,7 @@ export default async function ProjectPage({ params }: Props) {
                 )}
                 <Link
                   href="/contact"
-                  className="inline-flex items-center border border-ink px-6 py-4 text-[11px] font-medium uppercase tracking-[0.22em] text-ink transition-colors hover:bg-ink hover:text-paper-2"
+                  className="inline-flex items-center border border-ink px-6 py-4 text-xs sm:text-[11px] font-medium uppercase tracking-[0.22em] text-ink transition-colors hover:bg-ink hover:text-paper-2"
                 >
                   Contact Me
                 </Link>
@@ -102,7 +102,7 @@ export default async function ProjectPage({ params }: Props) {
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 border border-ink px-5 py-4 text-[11px] font-medium uppercase tracking-[0.22em] text-ink transition-colors hover:bg-ink hover:text-paper-2"
+                    className="inline-flex items-center gap-2 border border-ink px-5 py-4 text-xs sm:text-[11px] font-medium uppercase tracking-[0.22em] text-ink transition-colors hover:bg-ink hover:text-paper-2"
                   >
                     <Github size={15} /> Code
                   </a>
@@ -110,7 +110,7 @@ export default async function ProjectPage({ params }: Props) {
                 <ShareLinkButton
                   path={`/projects/${project.id}`}
                   title={project.title}
-                  className="border border-neutral-300 px-5 py-4 text-[11px] uppercase tracking-[0.22em] text-neutral-700"
+                  className="border border-neutral-300 px-5 py-4 text-xs sm:text-[11px] uppercase tracking-[0.22em] text-neutral-700"
                 />
               </div>
             </div>
@@ -162,7 +162,7 @@ export default async function ProjectPage({ params }: Props) {
 
 function Tag({ children }: { children: React.ReactNode }) {
   return (
-    <span className="border border-neutral-300 px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-neutral-600">
+    <span className="border border-neutral-300 px-3 py-1.5 text-xs sm:text-[11px] font-medium uppercase tracking-[0.14em] text-neutral-600">
       {children}
     </span>
   );

@@ -104,7 +104,7 @@ function BrushDefs() {
 export function AvailablePill({ className = "" }: { className?: string }) {
   return (
     <span
-      className={`inline-flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.22em] text-neutral-600 ${className}`}
+      className={`inline-flex items-center gap-2.5 whitespace-nowrap text-xs sm:text-[11px] font-medium uppercase tracking-[0.22em] text-neutral-600 ${className}`}
     >
       <span className="relative flex h-2 w-2">
         <span className="absolute inset-0 animate-ping rounded-full bg-ink opacity-30" />
@@ -127,7 +127,7 @@ export function DarkButton({
   external?: boolean;
   className?: string;
 }) {
-  const cls = `group inline-flex items-center gap-3 bg-ink px-8 py-4 text-[11px] font-medium uppercase tracking-[0.24em] text-paper-2 transition-[padding,background-color] duration-500 hover:bg-black hover:px-10 ${className}`;
+  const cls = `group inline-flex items-center gap-3 whitespace-nowrap bg-ink px-8 py-4 text-xs sm:text-[11px] font-medium uppercase tracking-[0.24em] text-paper-2 transition-[padding,background-color] duration-500 hover:bg-black hover:px-10 ${className}`;
   const inner = (
     <>
       {children}
@@ -165,7 +165,7 @@ export function TextLink({
   return (
     <a
       href={href}
-      className="border-b border-ink pb-1.5 text-[11px] font-medium uppercase tracking-[0.22em] text-ink transition-opacity hover:opacity-60"
+      className="border-b border-ink pb-1.5 text-xs sm:text-[11px] font-medium uppercase tracking-[0.22em] text-ink transition-opacity hover:opacity-60"
     >
       {children}
     </a>
@@ -184,7 +184,7 @@ export function SectionLabel({
 }) {
   return (
     <p
-      className={`flex items-center gap-4 text-[11px] font-medium uppercase tracking-[0.3em] ${
+      className={`flex items-center gap-4 text-xs sm:text-[11px] font-medium uppercase tracking-[0.3em] ${
         center ? "justify-center" : ""
       } ${dark ? "text-[#a79e8f]" : "text-neutral-500"}`}
     >
@@ -231,7 +231,7 @@ export function PortfolioNav() {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    const onResize = () => window.innerWidth >= 768 && setOpen(false);
+    const onResize = () => window.innerWidth >= 1024 && setOpen(false);
     window.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
     return () => {
@@ -245,41 +245,48 @@ export function PortfolioNav() {
       initial={{ opacity: 0, y: -14 }}
       animate={{ opacity: 1, y: hidden && !open ? "-110%" : 0 }}
       transition={{ duration: 0.45, ease: EASE }}
-      className={`sticky top-0 z-40 -mx-4 px-4 py-4 transition-[background-color,border-color,backdrop-filter] duration-500 sm:-mx-6 sm:px-6 sm:py-5 ${
+      className={`sticky top-0 z-40 -mx-4 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-4 transition-[background-color,border-color,backdrop-filter] duration-500 sm:-mx-6 sm:px-6 sm:py-5 ${
         stuck || open
           ? "border-b border-neutral-300/70 bg-paper/90 backdrop-blur-md"
           : "border-b border-transparent bg-transparent"
       }`}
     >
       <div className="flex items-center justify-between gap-3">
-        <span className="font-script text-[28px] leading-none text-ink sm:hidden">
+        <span className="whitespace-nowrap font-script text-[24px] leading-none text-ink sm:hidden">
           Muhammad Ali
         </span>
         <AvailablePill className="hidden sm:inline-flex" />
-        <nav className="hidden items-center gap-9 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-9 lg:flex" aria-label="Primary">
           {NAV.map((n) => (
             <a
               key={n.label}
               href={n.href}
-              className="group relative inline-flex items-center gap-1.5 pb-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-ink"
+              className="group relative inline-flex items-center gap-1.5 pb-1.5 text-xs sm:text-[11px] font-medium uppercase tracking-[0.2em] text-ink"
             >
               {n.label}
-              {n.meta && <span className="text-[10px] text-neutral-500">{n.meta}</span>}
+              {n.meta && <span className="text-xs sm:text-[10px] text-neutral-500">{n.meta}</span>}
               <span className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-ink transition-transform duration-500 ease-out group-hover:scale-x-100" />
             </a>
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <DarkButton href="#contact" className="px-5 py-3 sm:px-6">
+          <a
+            href="#contact"
+            className="group inline-flex items-center gap-2 whitespace-nowrap bg-ink px-3.5 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-paper-2 transition-colors hover:bg-black sm:px-6 sm:py-4 sm:text-[11px] sm:tracking-[0.24em]"
+          >
             Let&apos;s Talk
-          </DarkButton>
+            <ArrowUpRight
+              size={14}
+              className="hidden transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:block"
+            />
+          </a>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="flex h-11 w-11 items-center justify-center border border-ink text-ink transition-colors hover:bg-ink hover:text-paper-2 md:hidden"
+            className="flex h-11 w-11 shrink-0 items-center justify-center border border-ink text-ink transition-colors hover:bg-ink hover:text-paper-2 lg:hidden"
           >
             {open ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -295,7 +302,7 @@ export function PortfolioNav() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.35, ease: EASE }}
-            className="overflow-hidden md:hidden"
+            className="overflow-hidden lg:hidden"
           >
             <ul className="mt-4 border-t border-neutral-300">
               {NAV.map((n, i) => (
@@ -312,7 +319,7 @@ export function PortfolioNav() {
                     className="flex items-baseline justify-between py-4 text-[15px] font-medium uppercase tracking-[0.2em] text-ink"
                   >
                     {n.label}
-                    {n.meta && <span className="text-[11px] text-neutral-500">{n.meta}</span>}
+                    {n.meta && <span className="text-xs sm:text-[11px] text-neutral-500">{n.meta}</span>}
                   </a>
                 </motion.li>
               ))}
@@ -364,7 +371,7 @@ export function PortfolioHero() {
       id="top"
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      className="relative grid min-h-0 items-center md:min-h-[640px] md:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)]"
+      className="relative grid min-h-0 items-center lg:min-h-[640px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)]"
     >
       {/* Brush streaks sweep in from the left */}
       <div
@@ -408,7 +415,7 @@ export function PortfolioHero() {
       <motion.div
         aria-hidden
         style={{ x: ghostX, y: ghostY }}
-        className="pointer-events-none absolute bottom-0 -left-[6%] hidden h-[98%] md:block"
+        className="pointer-events-none absolute bottom-0 -left-[6%] hidden h-[98%] lg:block"
       >
         <motion.div
           initial={reduce ? false : { opacity: 0, x: -40 }}
@@ -419,7 +426,7 @@ export function PortfolioHero() {
           <Image
             src="/hero-cutout.webp"
             alt=""
-            sizes="(min-width: 768px) 620px, 1px"
+            sizes="(min-width: 1024px) 620px, 1px"
             width={900}
             height={945}
             className="h-full w-auto max-w-none -scale-x-100 mix-blend-multiply grayscale contrast-[.9] [-webkit-mask-image:linear-gradient(to_bottom,#000_70%,transparent)] [mask-image:linear-gradient(to_bottom,#000_70%,transparent)]"
@@ -430,7 +437,7 @@ export function PortfolioHero() {
       {/* Cut-out portrait */}
       <motion.div
         style={{ x: mainX, y: mainY }}
-        className="relative z-10 order-2 mx-auto flex w-[min(88%,470px)] items-end self-end md:order-none md:ml-[6%] md:w-[min(100%,520px)] md:justify-self-center"
+        className="relative z-10 order-2 mx-auto flex w-[min(88%,470px)] items-end self-end lg:order-none lg:ml-[2%] lg:w-[min(88%,440px)] lg:justify-self-center xl:ml-[6%] xl:w-[min(100%,520px)]"
       >
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 60 }}
@@ -444,20 +451,20 @@ export function PortfolioHero() {
             width={900}
             height={945}
             priority
-            sizes="(min-width: 768px) 520px, 90vw"
+            sizes="(min-width: 1024px) 520px, 90vw"
             className="h-auto w-full [-webkit-mask-image:linear-gradient(to_bottom,#000_82%,transparent)] [mask-image:linear-gradient(to_bottom,#000_82%,transparent)]"
           />
         </motion.div>
       </motion.div>
 
       {/* Signature + role + contact */}
-      <div className="relative z-20 order-1 pb-3 pt-4 md:order-none md:py-6">
+      <div className="relative z-20 order-1 pb-3 pt-4 lg:order-none lg:py-6">
         {/* The name is "written" left to right with a clip reveal */}
         <motion.h1
           initial={reduce ? false : { clipPath: "inset(-10% 100% -10% -6%)" }}
           animate={{ clipPath: "inset(-10% -5% -10% -6%)" }}
           transition={{ duration: 1.6, delay: 0.3, ease: [0.55, 0, 0.2, 1] }}
-          className="select-none whitespace-nowrap py-[0.06em] pb-[0.1em] pr-[0.1em] font-script text-[clamp(60px,15vw,120px)] md:text-[clamp(56px,7.6vw,118px)] font-normal leading-[0.95] text-ink max-[420px]:whitespace-normal"
+          className="select-none whitespace-nowrap py-[0.06em] pb-[0.1em] pr-[0.1em] font-script text-[clamp(56px,13.5vw,112px)] lg:text-[clamp(56px,7.6vw,118px)] font-normal leading-[0.95] text-ink max-[420px]:whitespace-normal"
         >
           Muhammad Ali
         </motion.h1>
@@ -492,7 +499,7 @@ export function PortfolioHero() {
           initial="hidden"
           animate="show"
           variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 2 } } }}
-          className="mt-8 flex flex-wrap gap-x-6 gap-y-3"
+          className="mt-6 grid grid-cols-2 gap-x-4 gap-y-1 sm:mt-8 sm:flex sm:flex-wrap sm:gap-x-6 sm:gap-y-2"
         >
           {SOCIALS.map(({ label, href, Icon }) => (
             <motion.li
@@ -506,7 +513,7 @@ export function PortfolioHero() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2.5 border-b border-transparent pb-1 text-[11px] font-medium uppercase tracking-[0.2em] text-ink transition-colors hover:border-ink"
+                className="group inline-flex min-h-[44px] items-center gap-2.5 border-b border-transparent pb-1 text-xs sm:text-[11px] font-medium uppercase tracking-[0.2em] text-ink transition-colors hover:border-ink"
               >
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ink text-paper-2 transition-transform duration-500 group-hover:-rotate-[8deg] group-hover:scale-110">
                   <Icon size={13} />
@@ -566,7 +573,7 @@ export function ClientStrip() {
   return (
     <Reveal>
       <div className="flex flex-col gap-4 border-y border-neutral-300 py-6 sm:flex-row sm:items-center sm:gap-10">
-        <p className="shrink-0 text-[11px] font-medium uppercase tracking-[0.28em] text-neutral-500">
+        <p className="shrink-0 text-xs sm:text-[11px] font-medium uppercase tracking-[0.28em] text-neutral-500">
           Live client sites
         </p>
         <ul className="flex flex-wrap items-center gap-x-8 gap-y-3">
@@ -576,7 +583,7 @@ export function ClientStrip() {
                 href={c.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-1.5 text-[15px] font-light tracking-[-0.005em] text-ink transition-opacity hover:opacity-60"
+                className="group inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-light tracking-[-0.005em] text-ink transition-opacity hover:opacity-60"
               >
                 {c.name}
                 <ArrowUpRight
@@ -624,7 +631,7 @@ export function ServiceList() {
                 <h3 className="text-[clamp(20px,2.6vw,34px)] font-light tracking-[-0.01em] text-ink transition-[padding] duration-500 ease-out group-hover:pl-3">
                   {s.title}
                 </h3>
-                <p className="mt-1 max-h-0 max-w-[58ch] overflow-hidden text-sm text-neutral-600 opacity-0 transition-all duration-500 group-hover:max-h-20 group-hover:pl-3 group-hover:opacity-100">
+                <p className="mt-1 max-h-0 max-w-[58ch] overflow-hidden text-sm text-neutral-600 opacity-0 transition-all duration-500 group-hover:max-h-20 group-hover:pl-3 group-hover:opacity-100 [@media(hover:none)]:mt-2 [@media(hover:none)]:max-h-24 [@media(hover:none)]:opacity-100">
                   {s.description}
                 </p>
               </div>
@@ -688,7 +695,7 @@ export function ContactCTA() {
 export function MiniFooter() {
   const year = new Date().getFullYear();
   return (
-    <footer className="flex flex-col items-center justify-between gap-4 border-t border-neutral-300 py-6 text-[11px] uppercase tracking-[0.18em] text-neutral-500 sm:flex-row">
+    <footer className="flex flex-col items-center justify-between gap-4 border-t border-neutral-300 py-6 text-xs sm:text-[11px] uppercase tracking-[0.18em] text-neutral-500 sm:flex-row">
       <span>
         © {year} {site.name}
       </span>
@@ -700,7 +707,7 @@ export function MiniFooter() {
             target="_blank"
             rel="noopener noreferrer"
             whileHover={{ y: -3 }}
-            className="text-neutral-500 transition-colors hover:text-ink"
+            className="flex h-11 w-11 items-center justify-center text-neutral-500 transition-colors hover:text-ink"
             aria-label={s.label}
           >
             <s.Icon size={16} />

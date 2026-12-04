@@ -52,7 +52,7 @@ export function WorkCard({
           {shortTitle(p.title)}
         </h3>
       </div>
-      <p className="mt-2.5 pl-10 text-[10.5px] font-medium uppercase tracking-[0.2em] text-neutral-500">
+      <p className="mt-2.5 pl-10 text-xs sm:text-[10.5px] font-medium uppercase tracking-[0.2em] text-neutral-500">
         {p.category}
         {p.tech[0] ? ` · ${p.tech[0]}` : ""}
       </p>

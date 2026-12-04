@@ -252,7 +252,7 @@ export function PlatformWorkflow({ slug }: { slug: string }) {
             transition={{ duration: 0.35, ease: EASE }}
           >
             <code
-              className="inline-block rounded-full border bg-white px-3.5 py-1 font-mono text-[11px] font-medium sm:text-xs"
+              className="inline-block rounded-full border bg-white px-3.5 py-1 font-mono text-xs sm:text-[11px] font-medium sm:text-xs"
               style={{ borderColor: `${accent}55`, color: accent }}
             >
               {script[step].tool}()
@@ -288,7 +288,7 @@ function Node({ label, sub, children }: { label: string; sub: string; children: 
     <div className="flex w-[78px] flex-col items-center text-center sm:w-[110px]">
       {children}
       <span className="mt-2.5 text-[12px] font-medium text-ink sm:text-sm">{label}</span>
-      <span className="text-[9.5px] uppercase tracking-[0.18em] text-neutral-500">{sub}</span>
+      <span className="text-xs sm:text-[9.5px] uppercase tracking-[0.18em] text-neutral-500">{sub}</span>
     </div>
   );
 }
@@ -341,9 +341,9 @@ function Panel({
   return (
     <div className="relative flex min-h-[330px] flex-col border border-neutral-300 bg-white/70 p-4 sm:p-5">
       <div className="mb-3 flex items-center justify-between">
-        <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">{label}</span>
+        <span className="text-xs sm:text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">{label}</span>
         {tag && (
-          <span className="rounded-full border border-neutral-300 px-2 py-0.5 text-[10px] uppercase tracking-[0.14em] text-neutral-500">
+          <span className="rounded-full border border-neutral-300 px-2 py-0.5 text-xs sm:text-[10px] uppercase tracking-[0.14em] text-neutral-500">
             {tag}
           </span>
         )}
@@ -512,7 +512,7 @@ function Bubble({
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.4 }}
-        className="mx-auto flex w-fit items-center gap-1.5 rounded-full bg-[#e7f3e8] px-3 py-1 text-[11px] font-medium text-[#1f7a33]"
+        className="mx-auto flex w-fit items-center gap-1.5 rounded-full bg-[#e7f3e8] px-3 py-1 text-xs sm:text-[11px] font-medium text-[#1f7a33]"
       >
         <Check size={12} /> {msg.text}
       </motion.div>
@@ -546,7 +546,7 @@ function Bubble({
         {/* reddit: an upvote ticks on the lead's message */}
         {slug === "reddit" && !mine && isLatest && (
           <motion.span
-            className="absolute -right-2 -top-2.5 flex items-center rounded-full bg-white px-1 text-[10px] font-medium text-[#FF4500] shadow"
+            className="absolute -right-2 -top-2.5 flex items-center rounded-full bg-white px-1 text-xs sm:text-[10px] font-medium text-[#FF4500] shadow"
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ delay: 0.5, type: "spring", stiffness: 500, damping: 14 }}
@@ -579,7 +579,7 @@ function DmThread({
         <Avatar tone={1} size={30} />
         <div className="min-w-0">
           <p className="truncate text-[13px] font-medium text-ink">{dm.title}</p>
-          <p className="text-[11px]" style={{ color: accent }}>{dm.sub}</p>
+          <p className="text-xs sm:text-[11px]" style={{ color: accent }}>{dm.sub}</p>
         </div>
         <span className="relative ml-auto flex h-2 w-2">
           <span className="absolute inset-0 animate-ping rounded-full bg-[#2ea043] opacity-60" />
@@ -607,7 +607,7 @@ function DmThread({
         </AnimatePresence>
       </div>
 
-      <div className="mt-3 flex h-5 items-center justify-end gap-1 text-[11px] text-neutral-500">
+      <div className="mt-3 flex h-5 items-center justify-end gap-1 text-xs sm:text-[11px] text-neutral-500">
         {step === 3 && slug === "facebook" && (
           <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex items-center gap-1">
             <Avatar tone={2} size={12} /> Seen
@@ -655,7 +655,7 @@ function LeadsBar({
           <Phone size={18} />
         </motion.span>
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">Leads</p>
+          <p className="text-xs sm:text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">Leads</p>
           <p className="flex items-center gap-1.5 text-[12px] text-neutral-700">
             <Check size={13} style={{ color: accent }} /> Saved to your CRM
           </p>
@@ -698,7 +698,7 @@ function LeadsBar({
             {leads}
           </motion.span>
         </AnimatePresence>
-        <span className="text-[11px] uppercase tracking-[0.18em] text-neutral-500">captured</span>
+        <span className="text-xs sm:text-[11px] uppercase tracking-[0.18em] text-neutral-500">captured</span>
       </div>
     </div>
   );
@@ -751,7 +751,7 @@ function LinkedInScene({ s, accent, reduce }: SceneProps) {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
-              className="flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-medium"
+              className="flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-xs sm:text-[11px] font-medium"
               style={{ background: `${accent}18`, color: accent }}
             >
               {i === 0 && s === 2 && <Check size={12} />}
@@ -775,7 +775,7 @@ function XScene({ s, accent, reduce }: SceneProps) {
         {tags.map((t, i) => (
           <motion.span
             key={t}
-            className="flex items-center gap-1 rounded-full border bg-white px-2.5 py-1 text-[11px]"
+            className="flex items-center gap-1 rounded-full border bg-white px-2.5 py-1 text-xs sm:text-[11px]"
             style={{ borderColor: s === 0 ? accent : "#c9bfab", color: s === 0 ? accent : "#7d7568" }}
             animate={s === 0 && !reduce ? { y: [0, -3, 0] } : { y: 0 }}
             transition={{ duration: 0.9, delay: i * 0.15, repeat: s === 0 ? Infinity : 0 }}
@@ -812,7 +812,7 @@ function XScene({ s, accent, reduce }: SceneProps) {
         <Counter icon={<Heart size={13} />} value={likes} accent={accent} />
         <Counter icon={<Repeat2 size={13} />} value={Math.round(likes / 3)} accent={accent} />
         <Counter icon={<Users size={13} />} value={`+${follows}`} accent={accent} />
-        <Pop show={s >= 2} className="ml-auto flex items-center gap-1 text-[11px]">
+        <Pop show={s >= 2} className="ml-auto flex items-center gap-1 text-xs sm:text-[11px]">
           <MessageCircle size={12} style={{ color: accent }} /> 2 replies
         </Pop>
       </div>
@@ -866,7 +866,7 @@ function FacebookScene({ s, accent }: SceneProps) {
                 animate={{ scale: 1, rotate: 0 }}
                 exit={{ scale: 0 }}
                 transition={{ type: "spring", stiffness: 400, damping: 14 }}
-                className="absolute -bottom-2.5 right-2 flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] text-white"
+                className="absolute -bottom-2.5 right-2 flex items-center gap-1 rounded-full px-1.5 py-0.5 text-xs sm:text-[10px] text-white"
                 style={{ background: accent }}
               >
                 <Heart size={10} fill="currentColor" /> 1
@@ -1012,7 +1012,7 @@ function RedditScene({ s, accent }: SceneProps) {
           </AnimatePresence>
         </div>
         <div className="flex-1 space-y-1.5">
-          <span className="text-[10px] uppercase tracking-[0.16em]" style={{ color: accent }}>r/dubairealestate</span>
+          <span className="text-xs sm:text-[10px] uppercase tracking-[0.16em]" style={{ color: accent }}>r/dubairealestate</span>
           <Bar w="88%" o={0.5} />
           <Bar w="62%" o={0.18} />
         </div>
@@ -1021,7 +1021,7 @@ function RedditScene({ s, accent }: SceneProps) {
       <div className="ml-6 min-h-[88px]">
         <Pop show={s >= 1} className="border bg-white p-3">
           <div className="space-y-1.5">
-            <div className="flex items-center gap-2 text-[11px] text-neutral-600">
+            <div className="flex items-center gap-2 text-xs sm:text-[11px] text-neutral-600">
               <Avatar tone={4} size={18} /> <span>Helpful answer</span>
             </div>
             <Bar w="92%" o={0.4} />
@@ -1032,10 +1032,10 @@ function RedditScene({ s, accent }: SceneProps) {
       </div>
 
       <div className="ml-6 flex flex-wrap gap-2">
-        <Pop show={s >= 2} className="rounded-full border bg-white px-3 py-1 text-[11px]">
+        <Pop show={s >= 2} className="rounded-full border bg-white px-3 py-1 text-xs sm:text-[11px]">
           <span style={{ color: accent }}>Offer mentioned only where it fits</span>
         </Pop>
-        <Pop show={s === 3} className="text-[11px] font-medium text-white" delay={0.1}>
+        <Pop show={s === 3} className="text-xs sm:text-[11px] font-medium text-white" delay={0.1}>
           <span className="rounded-full px-3 py-1" style={{ background: accent }}>DM request received</span>
         </Pop>
       </div>

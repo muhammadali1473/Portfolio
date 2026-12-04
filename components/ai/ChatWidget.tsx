@@ -36,7 +36,7 @@ export function ChatWidget() {
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             role="dialog"
             aria-label="AI assistant"
-            className="fixed bottom-24 right-4 z-50 w-[380px] max-w-[calc(100vw-2rem)] origin-bottom-right shadow-glow-lg sm:right-6"
+            className="fixed bottom-[calc(6rem+env(safe-area-inset-bottom,0px))] right-4 z-50 w-[380px] max-w-[calc(100vw-2rem)] origin-bottom-right shadow-glow-lg sm:right-6"
           >
             <AskAiChat />
           </motion.div>
@@ -48,7 +48,7 @@ export function ChatWidget() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label={open ? "Close AI assistant" : "Open AI assistant"}
-        className="fixed bottom-6 right-4 z-50 grid h-14 w-14 place-items-center rounded-full bg-gradient-primary text-white shadow-glow transition-transform hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 sm:right-6"
+        className="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))] right-4 z-50 grid h-14 w-14 place-items-center rounded-full bg-gradient-primary text-white shadow-glow transition-transform hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 sm:right-6"
       >
         <AnimatePresence mode="wait" initial={false}>
           <motion.span

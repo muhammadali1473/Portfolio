@@ -17,7 +17,7 @@ export default function PrivacyPage() {
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-ink transition-transform hover:-translate-x-0.5"
+          className="inline-flex items-center gap-2 text-xs sm:text-[11px] font-medium uppercase tracking-[0.2em] text-ink transition-transform hover:-translate-x-0.5"
         >
           <ArrowLeft size={14} aria-hidden /> Back home
         </Link>
@@ -25,31 +25,61 @@ export default function PrivacyPage() {
           Privacy Policy
         </h1>
         <p className="mt-3 text-sm text-neutral-600">
-          Last updated: {new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+          Last updated: December 4, 2026
         </p>
 
         <div className="mt-10 max-w-none text-[15px] leading-relaxed text-neutral-700">
           <h2 className="text-2xl font-light tracking-[-0.01em] text-ink">What I collect</h2>
           <p className="mt-2 text-neutral-600">
-            This site is a personal portfolio. The only data collected is what you
-            voluntarily submit through the contact form (name, email, company,
-            project type, message) or through the AI chat demos (your
-            messages).
+            This site is a personal portfolio. The personal data you give me
+            directly is what you submit through the contact form (name, email,
+            company, project type, message) or through the AI chat demos (your
+            messages). The site also collects anonymous usage data
+            automatically through Google Analytics, described below.
           </p>
 
           <h2 className="mt-8 text-2xl font-light tracking-[-0.01em] text-ink">How I use it</h2>
           <p className="mt-2 text-neutral-600">
             Contact-form submissions are delivered to my inbox via Resend so I
             can reply. AI chat messages are sent to Groq to generate a response
-            and are not persisted. Neither service is used for advertising or
-            shared with third parties.
+            and are not persisted. These services process your data only to send
+            the email or produce the reply. I do not sell it or use it for
+            advertising.
           </p>
 
           <h2 className="mt-8 text-2xl font-light tracking-[-0.01em] text-ink">Cookies &amp; analytics</h2>
           <p className="mt-2 text-neutral-600">
-            This site sets a single cookie-free preference in localStorage for
-            theme choice. It does not use tracking cookies, fingerprinting, or
-            third-party analytics.
+            This site uses Google Analytics 4 and Google Tag Manager, both
+            provided by Google, to understand how visitors use it: which pages
+            are viewed, roughly where visitors are located, what device and
+            browser they use, and how they arrived. To do this they set cookies
+            in your browser and send this usage data to Google. I use the
+            results only to understand and improve the site, not to identify
+            you. These tools load on the live site only, not while I am
+            developing it.
+          </p>
+          <p className="mt-3 text-neutral-600">
+            You can stop this at any time by blocking cookies in your browser,
+            using a content blocker, or installing the{" "}
+            <a
+              href="https://tools.google.com/dlpage/gaoptout"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-foreground underline"
+            >
+              Google Analytics opt-out add-on
+            </a>
+            . Google&apos;s own handling of this data is described in its{" "}
+            <a
+              href="https://policies.google.com/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-foreground underline"
+            >
+              privacy policy
+            </a>
+            . The site does not store any other preferences, and I do not use
+            fingerprinting.
           </p>
 
           <h2 className="mt-8 text-2xl font-light tracking-[-0.01em] text-ink">Your rights</h2>

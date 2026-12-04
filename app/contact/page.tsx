@@ -30,7 +30,7 @@ export default function ContactPage() {
           <div className="flex items-center justify-between gap-4 pb-8 pt-2">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-ink transition-transform hover:-translate-x-0.5"
+              className="inline-flex items-center gap-2 text-xs sm:text-[11px] font-medium uppercase tracking-[0.2em] text-ink transition-transform hover:-translate-x-0.5"
             >
               <ArrowLeft size={15} /> Back
             </Link>

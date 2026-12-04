@@ -165,7 +165,7 @@ export function ContactPortfolio() {
                     onClick={() => toggleType(t)}
                     aria-pressed={active}
                     className={cn(
-                      "min-h-[40px] border px-4 py-2 text-[11px] font-medium uppercase tracking-[0.14em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40",
+                      "min-h-[44px] border px-4 py-2 text-xs sm:text-[11px] font-medium uppercase tracking-[0.14em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40",
                       active
                         ? "border-ink bg-ink text-paper-2"
                         : "border-neutral-400 text-neutral-700 hover:border-ink hover:text-ink",
@@ -213,7 +213,7 @@ export function ContactPortfolio() {
           <button
             type="submit"
             disabled={state === "loading"}
-            className="mt-6 inline-flex h-14 w-full items-center justify-center gap-3 bg-ink text-[11px] font-medium uppercase tracking-[0.24em] text-paper-2 transition-[padding,background-color] duration-500 hover:bg-black disabled:opacity-60 sm:w-auto sm:px-10 sm:hover:px-12"
+            className="mt-6 inline-flex h-14 w-full items-center justify-center gap-3 bg-ink text-xs sm:text-[11px] font-medium uppercase tracking-[0.24em] text-paper-2 transition-[padding,background-color] duration-500 hover:bg-black disabled:opacity-60 sm:w-auto sm:px-10 sm:hover:px-12"
           >
             {state === "loading" ? (
               <Loader2 size={16} className="animate-spin" />
@@ -296,7 +296,7 @@ function Field({
 }) {
   return (
     <label className={cn("flex flex-col gap-1.5", className)}>
-      <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-500">
+      <span className="text-xs sm:text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-500">
         {label}
       </span>
       {children}

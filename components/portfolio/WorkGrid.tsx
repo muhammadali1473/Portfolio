@@ -31,7 +31,7 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
             type="button"
             onClick={() => setActive(f)}
             aria-pressed={active === f}
-            className={`relative pb-4 text-[11px] font-medium uppercase tracking-[0.2em] transition-colors ${
+            className={`relative pb-4 pt-3 text-xs sm:text-[11px] font-medium uppercase tracking-[0.2em] transition-colors ${
               active === f ? "text-ink" : "text-neutral-500 hover:text-ink"
             }`}
           >

@@ -69,7 +69,7 @@ export default function AutomationPage() {
           <div className="flex items-center justify-between gap-4 pb-8 pt-2">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-ink transition-transform hover:-translate-x-0.5"
+              className="inline-flex items-center gap-2 text-xs sm:text-[11px] font-medium uppercase tracking-[0.2em] text-ink transition-transform hover:-translate-x-0.5"
             >
               <ArrowLeft size={15} /> Back
             </Link>
@@ -99,7 +99,7 @@ export default function AutomationPage() {
 
           {/* How it works */}
           <section className="relative py-12">
-            <h2 className="text-[11px] font-medium uppercase tracking-[0.3em] text-neutral-500">
+            <h2 className="text-xs sm:text-[11px] font-medium uppercase tracking-[0.3em] text-neutral-500">
               How it works
             </h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-3">
@@ -124,7 +124,7 @@ export default function AutomationPage() {
 
           {/* Per-platform breakdown */}
           <section className="relative py-12">
-            <h2 className="text-[11px] font-medium uppercase tracking-[0.3em] text-neutral-500">
+            <h2 className="text-xs sm:text-[11px] font-medium uppercase tracking-[0.3em] text-neutral-500">
               Every channel, explained
             </h2>
             <div className="mt-6 grid gap-5 lg:grid-cols-2">
@@ -160,7 +160,7 @@ export default function AutomationPage() {
 
                   <Link
                     href={`/automation/${p.slug}`}
-                    className="group mt-5 inline-flex items-center gap-2 bg-ink px-5 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-paper-2 transition-[padding] duration-500 hover:px-7"
+                    className="group mt-5 inline-flex items-center gap-2 bg-ink px-5 py-3 text-xs sm:text-[11px] font-medium uppercase tracking-[0.2em] text-paper-2 transition-[padding] duration-500 hover:px-7"
                   >
                     Watch the {p.name.split(" ")[0]} workflow
                     <ArrowUpRight size={13} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

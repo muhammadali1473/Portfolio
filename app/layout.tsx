@@ -93,6 +93,8 @@ export const viewport: Viewport = {
   themeColor: "#E6DFD0",
   width: "device-width",
   initialScale: 1,
+  // Let the page run under the iPhone notch; safe-area padding keeps content clear.
+  viewportFit: "cover",
 };
 
 // Per FIX #8 — extended JSON-LD structured data.

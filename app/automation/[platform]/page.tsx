@@ -53,7 +53,7 @@ export default async function PlatformPage({ params }: Props) {
           <div className="flex items-center justify-between gap-4 pb-8 pt-2">
             <Link
               href="/automation"
-              className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-ink transition-transform hover:-translate-x-0.5"
+              className="inline-flex items-center gap-2 text-xs sm:text-[11px] font-medium uppercase tracking-[0.2em] text-ink transition-transform hover:-translate-x-0.5"
             >
               <ArrowLeft size={15} /> All channels
             </Link>
@@ -80,7 +80,7 @@ export default async function PlatformPage({ params }: Props) {
 
           <section className="mt-14 grid gap-10 lg:grid-cols-2">
             <div>
-              <h2 className="text-[11px] font-medium uppercase tracking-[0.3em] text-neutral-500">
+              <h2 className="text-xs sm:text-[11px] font-medium uppercase tracking-[0.3em] text-neutral-500">
                 What it does
               </h2>
               <ul className="mt-5 space-y-3">
@@ -95,7 +95,7 @@ export default async function PlatformPage({ params }: Props) {
               </ul>
             </div>
             <div>
-              <h2 className="text-[11px] font-medium uppercase tracking-[0.3em] text-neutral-500">
+              <h2 className="text-xs sm:text-[11px] font-medium uppercase tracking-[0.3em] text-neutral-500">
                 How it grows you
               </h2>
               <p className="mt-5 text-[15px] leading-relaxed text-neutral-700">{help.growth}</p>
@@ -103,7 +103,7 @@ export default async function PlatformPage({ params }: Props) {
           </section>
 
           <section className="mt-14 border-t border-neutral-300 pt-8">
-            <h2 className="text-[11px] font-medium uppercase tracking-[0.3em] text-neutral-500">
+            <h2 className="text-xs sm:text-[11px] font-medium uppercase tracking-[0.3em] text-neutral-500">
               Other channels
             </h2>
             <div className="mt-5 flex flex-wrap gap-3">

@@ -48,7 +48,7 @@ export function SelectedWork() {
               type="button"
               onClick={() => setActive(f)}
               aria-pressed={active === f}
-              className={`relative pb-4 text-[11px] font-medium uppercase tracking-[0.2em] transition-colors ${
+              className={`relative pb-4 pt-3 text-xs sm:text-[11px] font-medium uppercase tracking-[0.2em] transition-colors ${
                 active === f ? "text-ink" : "text-neutral-500 hover:text-ink"
               }`}
             >
@@ -65,7 +65,7 @@ export function SelectedWork() {
         </div>
         <Link
           href="/projects"
-          className="group mb-4 inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-ink"
+          className="group -mt-3 mb-1 inline-flex min-h-[44px] items-center gap-2 text-xs sm:text-[11px] font-medium uppercase tracking-[0.2em] text-ink"
         >
           View all work
           <ArrowUpRight
@@ -102,7 +102,7 @@ export function SelectedWork() {
         <div className="mt-14 flex justify-center">
           <Link
             href="/projects"
-            className="group inline-flex items-center gap-3 border border-ink px-8 py-4 text-[11px] font-medium uppercase tracking-[0.24em] text-ink transition-colors duration-300 hover:bg-ink hover:text-paper-2"
+            className="group inline-flex items-center gap-3 border border-ink px-8 py-4 text-xs sm:text-[11px] font-medium uppercase tracking-[0.24em] text-ink transition-colors duration-300 hover:bg-ink hover:text-paper-2"
           >
             See all {filtered.length} projects
             <ArrowUpRight
