@@ -313,7 +313,7 @@ export const PROJECTS: Project[] = [
     id: "linkedin-mcp",
     title: "LinkedIn MCP Server",
     summary:
-      "Custom Model Context Protocol server for LinkedIn automation — profile search, message drafting, and connection analysis.",
+      "Lets an AI assistant research LinkedIn prospects and draft personal first messages, so outreach takes minutes instead of hours.",
     description:
       "Production-grade MCP server that lets AI agents search profiles, draft outreach, and analyze connections with deep intelligence.",
     story:
@@ -333,7 +333,7 @@ export const PROJECTS: Project[] = [
     id: "x-mcp-builder",
     title: "X MCP Builder",
     summary:
-      "Custom MCP server for X (Twitter) — schedule posts, search tweets, analyze timelines, and drive AI-powered engagement.",
+      "Lets an AI assistant post, schedule and monitor on X, so content and engagement run from one tool.",
     description:
       "Model Context Protocol server for the X/Twitter API. Gives AI agents tools to post threads, search tweets, follow accounts, and run analytics — all from a single MCP endpoint.",
     story:
@@ -353,7 +353,7 @@ export const PROJECTS: Project[] = [
     id: "ai-chatbot",
     title: "AI Chatbot — Groq + LangChain",
     summary:
-      "Conversational AI chatbot with memory, saved chat history, and a choice of open LLMs served on Groq.",
+      "A chat app with memory and saved conversations, where you can switch between open AI models mid-chat.",
     description:
       "Full chat app built on Groq's low-latency inference. Remembers the conversation, saves and reopens past chats, and lets the user switch between Llama 3, Mixtral, and Gemma mid-session.",
     story:
@@ -373,7 +373,7 @@ export const PROJECTS: Project[] = [
     id: "rag-chatbot",
     title: "RAG Document Chatbot",
     summary:
-      "Upload a PDF, Word file, or text document and chat with it — answers come from your document, not the model's guesses.",
+      "Upload a PDF or Word file and ask it questions. Answers come from your document, not from guesswork.",
     description:
       "Mobile RAG app: upload PDF, DOCX, or TXT files to a document library, get auto-generated summaries, topics, and study questions, then ask questions answered from the document's own content.",
     story:
@@ -393,7 +393,7 @@ export const PROJECTS: Project[] = [
     id: "health-ai-chatbot",
     title: "Health AI Chatbot",
     summary:
-      "An AI chatbot for a healthcare client that answers patient questions in plain language and points them to the right next step.",
+      "An assistant for a healthcare client that answers patient questions from approved content and hands over to a person when needed.",
     description:
       "A chatbot built for a health client. It answers common questions from the client's own approved content, keeps the conversation in context, and hands over to a person when a question needs one.",
     story:
@@ -411,7 +411,7 @@ export const PROJECTS: Project[] = [
     id: "langchain-app",
     title: "LangChain AI App",
     summary:
-      "An LLM app built with LangChain: prompts, memory and retrieval wired into one chain that answers from your own data.",
+      "A chatbot pipeline that finds the right passages in your documents and answers only from them.",
     description:
       "LangChain used to connect a language model to documents, memory and tools, so answers come from real data and stay in context across a conversation.",
     story:
@@ -430,7 +430,7 @@ export const PROJECTS: Project[] = [
     id: "langgraph-agent",
     title: "LangGraph AI Agent",
     summary:
-      "A multi-step AI agent built as a LangGraph state machine: it plans, calls tools, checks its work and loops until the job is done.",
+      "An AI agent that plans, uses tools, checks its own work and retries until the task is done.",
     description:
       "LangGraph models the agent as a graph of steps with shared state, so it can branch, retry and pause for a human instead of running as one long prompt.",
     story:
@@ -449,7 +449,7 @@ export const PROJECTS: Project[] = [
     id: "fastapi-backend",
     title: "FastAPI AI Backend",
     summary:
-      "A fast, typed Python API that puts AI models, agents and data behind clean endpoints a web or mobile app can call.",
+      "The server behind an AI feature: fast, secure endpoints that a website or mobile app can call.",
     description:
       "FastAPI service with validated requests, streaming responses, authentication and async calls to LLM providers, ready to sit behind a frontend.",
     story:
@@ -468,7 +468,7 @@ export const PROJECTS: Project[] = [
     id: "lead-crm",
     title: "AI Lead CRM for Real Estate",
     summary:
-      "Lead pipeline fed by Instagram and LinkedIn — Claude finds buyers, scores them 1–10, and matches each to the right off-plan project.",
+      "A lead tracker for a Dubai real estate agency. AI finds likely buyers on Instagram and LinkedIn, scores them and matches each to a project.",
     description:
       "CRM behind the Instagram and LinkedIn MCP servers. Every buyer the AI finds is saved with their source, a 1–10 score and a pipeline status, matched to projects by budget, area and bedrooms, and rolled up into a daily report.",
     story:
@@ -486,7 +486,7 @@ export const PROJECTS: Project[] = [
     id: "social-automation",
     title: "Social Media Automation — MCP",
     summary:
-      "One Claude-driven MCP hub that runs LinkedIn, Instagram, Facebook, TikTok, X and Reddit — comments, DMs, posts and lead capture, on autopilot.",
+      "One AI assistant that handles comments, messages, posts and lead capture across six social platforms, with daily limits built in.",
     description:
       "A single Model Context Protocol automation layer that gives Claude the tools to operate every major social channel from one place: search and comment, send DMs, publish posts, and capture leads across LinkedIn, Instagram, Facebook, TikTok, X and Reddit.",
     story:
@@ -504,7 +504,7 @@ export const PROJECTS: Project[] = [
     id: "swipi",
     title: "Swipi — Swipe Photo Cleaner",
     summary:
-      "iOS app that makes cleaning up your camera roll feel like a game — Tinder-style swipes to keep or delete photos.",
+      "An iPhone app that clears your camera roll by swiping to keep or delete photos. Live on the App Store.",
     description:
       "Live on the App Store. Helps users clear gigabytes of junk photos in minutes with a beautiful swipe UX, monthly swipe summaries, and smart grouping.",
     story:
@@ -525,7 +525,7 @@ export const PROJECTS: Project[] = [
     id: "spendwise",
     title: "SpendWise — Budget Planner",
     summary:
-      "iOS budget planner with smart category tracking, weekly insights, and a clean glass UI.",
+      "An iPhone budget planner that shows where your money goes. Live on the App Store.",
     description:
       "Live on the App Store. Helps users understand where their money actually goes with auto-categorized transactions, weekly snapshots, and goal tracking.",
     story:
@@ -551,7 +551,7 @@ export const PROJECTS: Project[] = [
     id: "msn-developments",
     title: "MSN Developments",
     summary:
-      "Marketing site for a boutique Dubai real estate developer — project portfolio, media centre, and careers.",
+      "Website for a Dubai property developer: projects, market news and careers, built to look premium and load fast.",
     description:
       "Next.js site for MSN Developments, a Dubai-based boutique developer. Cinematic hero, a browsable project portfolio, an industry-insights media centre, and careers and enquiry funnels.",
     story:
@@ -569,7 +569,7 @@ export const PROJECTS: Project[] = [
     id: "ere-group",
     title: "Earth Link Real Estate",
     summary:
-      "Brokerage site for a licensed Dubai agency — property listings, developer directory, and consultation booking.",
+      "Website for a licensed Dubai brokerage: property listings, developer directory and consultation booking.",
     description:
       "Next.js site for Earth Link Real Estate (ERE Group), a licensed Dubai brokerage. Featured property listings, a developer directory, market-insight articles, consultation booking, and a newsletter capture.",
     story:
@@ -587,7 +587,7 @@ export const PROJECTS: Project[] = [
     id: "shario",
     title: "Shario",
     summary:
-      "Trilingual site for a Dubai digital marketing agency — English, Arabic, and Russian, with a services and insights stack.",
+      "Website for a Dubai digital marketing agency in English, Arabic and Russian.",
     description:
       "Next.js site for Shario, a founder-led Dubai marketing agency. Editorial homepage, service breakdown, insights section, and FAQ — served in English, Arabic, and Russian.",
     story:
@@ -605,7 +605,7 @@ export const PROJECTS: Project[] = [
     id: "shahid-nawaz",
     title: "Shahid Nawaz — CEO Personal Brand",
     summary:
-      "Personal brand site for a Dubai real estate CEO advising family offices and high-net-worth investors.",
+      "Personal brand website for a Dubai real estate CEO who advises family offices and investors.",
     description:
       "Next.js site for Shahid Nawaz, a Dubai CEO who structures developer capital across the Gulf. Editorial hero, the principal's profile, a services suite, an investment philosophy, a blog, and private-office and WhatsApp enquiry paths.",
     story:
@@ -623,7 +623,7 @@ export const PROJECTS: Project[] = [
     id: "claude-design-websites",
     title: "Websites Designed with Claude Design",
     summary:
-      "Client websites where the first design is drafted with Claude Design, then built properly in Next.js so they load fast and stay easy to edit.",
+      "Websites where the first design is drafted with AI, then built properly so they load fast and are easy to edit.",
     description:
       "I use Claude Design to get from a blank page to a real layout quickly, then rebuild it by hand in Next.js and Tailwind. The client reacts to something real in days, not weeks.",
     story:
@@ -641,7 +641,7 @@ export const PROJECTS: Project[] = [
     id: "website-seo",
     title: "Website SEO for Client Sites",
     summary:
-      "Technical and on-page SEO for client websites, so the right people can actually find them on Google.",
+      "Making a client's website easier to find on Google: page titles, speed, sitemap, structured data and Search Console set up.",
     description:
       "Fixing what keeps a site from being found: page titles, structure, speed, sitemaps, structured data and a properly set up Google Search Console.",
     story:
@@ -659,7 +659,7 @@ export const PROJECTS: Project[] = [
     id: "website-aeo",
     title: "AEO: Getting Found in AI Answers",
     summary:
-      "Answer Engine Optimisation, so ChatGPT, Gemini and Perplexity can understand a site and quote it.",
+      "Making a website easy for ChatGPT, Gemini and Perplexity to understand and quote in their answers.",
     description:
       "Rewriting key pages to answer real questions directly, adding FAQ and schema markup, and making the site easy for AI crawlers to read.",
     story:
@@ -677,7 +677,7 @@ export const PROJECTS: Project[] = [
     id: "dubai-real-estate",
     title: "Dubai Real Estate AI Platform (Concept)",
     summary:
-      "Concept for a next-gen real estate platform — bilingual AI, property matching, and WhatsApp integration for the Dubai market.",
+      "Design concept for a Dubai property platform with an AI assistant that matches buyers to homes and talks on WhatsApp.",
     description:
       "Proposal-stage concept: bilingual (English + Arabic) real estate concierge with AI-powered property matching, WhatsApp chat, and embedded virtual tours.",
     story:
@@ -695,7 +695,7 @@ export const PROJECTS: Project[] = [
     id: "therapy-portal",
     title: "Therapy Clinic Portal (Concept)",
     summary:
-      "Proposal for an NDIS-compliant therapy clinic site — parent portal, AI FAQ, online booking, and session tracking.",
+      "Design concept for a therapy clinic website with online booking, a parent portal and an AI FAQ.",
     description:
       "Proposal-stage concept: healthcare portal for a children's speech and behavior clinic. Parent portal, AI FAQ, bookings, and session notes.",
     story:
@@ -713,7 +713,7 @@ export const PROJECTS: Project[] = [
     id: "spiritual-coaching",
     title: "Spiritual Coaching Platform (Concept)",
     summary:
-      "Proposal for a mystical coaching platform — AI assistant, advanced booking, course platform, and lead magnets.",
+      "Design concept for a coaching platform with an AI assistant, booking and online courses.",
     description:
       "Proposal-stage concept: premium spiritual coaching platform with an AI assistant, waitlist-aware booking, courses, and evergreen lead magnets.",
     story:

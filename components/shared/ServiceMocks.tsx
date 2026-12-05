@@ -539,6 +539,9 @@ export function LangChainCode({ title }: MockProps) {
     [["    {", "p"], ['"context"', "s"], [": retriever, ", "p"], ['"question"', "s"], [": ", "p"], ["RunnablePassthrough", "f"], ["()}", "p"]],
     [["    | prompt | llm | ", "p"], ["StrOutputParser", "f"], ["()", "p"]],
     [[")", "p"]],
+    [["", "p"]],
+    [["answer", "v"], [" = chain.invoke(", "p"], ['"What is the refund policy?"', "s"], [")", "p"]],
+    [["print", "f"], ["(answer)", "p"]],
   ];
   const color: Record<string, string> = {
     k: "text-[#ff7b72]",
@@ -552,7 +555,8 @@ export function LangChainCode({ title }: MockProps) {
     <Scaled>
       <Window title="rag_chain.py — langchain-app">
         <div className="grid h-full grid-cols-[1.6fr_1fr]">
-          <div className="p-3 font-mono text-[9.5px] leading-[1.7]">
+          <div className="flex flex-col font-mono text-[9.5px] leading-[1.7]">
+           <div className="p-3">
             {lines.map((l, i) => (
               <div key={i} className="flex gap-3 whitespace-pre">
                 <span className="w-3 select-none text-right text-white/25">{i + 1}</span>
@@ -565,6 +569,12 @@ export function LangChainCode({ title }: MockProps) {
                 </span>
               </div>
             ))}
+           </div>
+            <div className="mt-auto border-t border-white/10 bg-[#0b0f14] px-3 py-2">
+              <div className="text-[8px] uppercase tracking-[0.18em] text-white/40">Terminal</div>
+              <div className="mt-1 text-[#7ee787]">$ python rag_chain.py</div>
+              <div className="text-white/80">Refunds are available within 14 days of purchase, as stated in the policy.</div>
+            </div>
           </div>
           <div className="border-l border-white/10 bg-[#0b0f14] p-3">
             <div className="text-[8px] uppercase tracking-[0.18em] text-white/40">Chain trace</div>
@@ -581,6 +591,12 @@ export function LangChainCode({ title }: MockProps) {
                   <div className="text-[8px] text-white/45">{d}</div>
                 </div>
                 <span className="ml-auto text-[8px] text-[#3fb950]">&#10003;</span>
+              </div>
+            ))}
+            <div className="mt-4 text-[8px] uppercase tracking-[0.18em] text-white/40">Retrieved context</div>
+            {["refund-policy.pdf · p.2", "terms.pdf · p.5", "faq.md"].map((d) => (
+              <div key={d} className="mt-1 truncate rounded bg-white/5 px-1.5 py-1 font-mono text-[8px] text-white/65">
+                {d}
               </div>
             ))}
           </div>
@@ -700,6 +716,19 @@ export function FastApiDocs({ title }: MockProps) {
                 <span className="ml-1 text-[9px] text-[#3b4151]/70">{r.d}</span>
               </div>
             ))}
+          </div>
+          <div className="mt-3 rounded border border-[#d8dde7] bg-white px-2.5 py-1.5">
+            <div className="flex items-center justify-between text-[10px] font-semibold text-[#3b4151]">
+              <span>Schemas</span>
+              <span className="text-[#7d8492]">&#9662;</span>
+            </div>
+            <div className="mt-1 flex flex-wrap gap-1.5 font-mono text-[8.5px] text-[#3b4151]/80">
+              {["ChatRequest", "ChatResponse", "AgentRun", "Document"].map((m) => (
+                <span key={m} className="rounded bg-[#f1f3f6] px-1.5 py-0.5">
+                  {m}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </Chrome>

@@ -478,19 +478,20 @@ export function PortfolioHero() {
           className="mb-5 mt-1.5 h-px origin-left bg-ink"
         />
 
-        {/* Original hero copy, unchanged */}
+        {/* Hero copy: say who it is for and what they get */}
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1.7, ease: EASE }}
-          className="max-w-sm"
+          className="max-w-md"
         >
-          <h2 className="text-2xl font-light tracking-[-0.01em] text-ink sm:text-[28px]">
-            Full-Stack &amp; AI Developer
+          <h2 className="text-2xl font-light leading-snug tracking-[-0.01em] text-ink sm:text-[26px]">
+            I build AI chatbots, automations and websites that bring in clients.
           </h2>
           <p className="mt-3 text-[15px] leading-relaxed text-neutral-600">
-            Building AI agents, MCP servers and web apps that are clear, usable
-            and built to convert.
+            For real estate and service businesses: chatbots that answer from
+            your own documents, follow-ups that run on their own, and sites
+            people can find on Google and in AI answers.
           </p>
           <DarkButton href="#contact" className="mt-6">
             Let&apos;s collaborate
