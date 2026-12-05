@@ -306,6 +306,9 @@ export type Project = {
   /** Screenshot of the live site, served from /public. When set, the card
    *  renders it instead of the hand-built mock keyed off `thumb`. */
   image?: string;
+  /** Short problem / solution / result write-up shown on the project page. Only
+   *  facts already true of the project belong here: no invented figures. */
+  caseStudy?: { problem: string; solution: string; result: string[] };
 };
 
 export const PROJECTS: Project[] = [
@@ -328,6 +331,11 @@ export const PROJECTS: Project[] = [
     repoUrl: "https://github.com/muhammadali1473",
     thumb: "linkedin-mcp",
     image: "/project-linkedin-mcp.png",
+    caseStudy: {
+      problem: "Researching LinkedIn prospects and writing personal first messages took hours every day.",
+      solution: "A custom MCP server that gives an AI assistant LinkedIn actions as tools: profile search, message drafting and connection analysis.",
+      result: ["Used daily in live lead-generation work", "Research and first drafts in seconds, not hours", "Works with any Claude-compatible client"],
+    },
   },
   {
     id: "x-mcp-builder",
@@ -388,6 +396,11 @@ export const PROJECTS: Project[] = [
     repoUrl: "https://github.com/muhammadali1473/AI-Document-Analysis-Chat-App",
     thumb: "rag-chatbot",
     image: "/project-rag-chatbot.png",
+    caseStudy: {
+      problem: "General chatbots make things up when they do not know your data.",
+      solution: "The app reads an uploaded PDF, Word or text file, adds the relevant parts to the prompt, and has the model answer from that document alone. It also creates a summary, topics and study questions.",
+      result: ["Answers grounded in your own document", "Works on PDF, DOCX and TXT files", "Open source on GitHub"],
+    },
   },
   {
     id: "health-ai-chatbot",
@@ -406,6 +419,11 @@ export const PROJECTS: Project[] = [
     delivered: "Shipped",
     category: "Client",
     thumb: "health-chatbot",
+    caseStudy: {
+      problem: "A healthcare team spent time answering the same patient questions, and a wrong answer in health can cause real harm.",
+      solution: "A chatbot that answers only from the client's approved content, says plainly when it does not know, never acts as a doctor, and passes booking or urgent questions to a person.",
+      result: ["Delivered for a healthcare client", "Answers come from approved content only", "Hands over to a person when needed"],
+    },
   },
   {
     id: "langchain-app",
@@ -481,6 +499,11 @@ export const PROJECTS: Project[] = [
     delivered: "Shipped",
     category: "Client",
     thumb: "lead-crm",
+    caseStudy: {
+      problem: "A Dubai real estate agency was getting Instagram and LinkedIn conversations, but nobody tracked who was a real buyer, so good leads were lost.",
+      solution: "A CRM the AI writes to directly. It spots buyers in reel comments, new followers and LinkedIn posts, filters out agents and brokers, scores each from 1 to 10, and matches them to a project by budget, area and bedrooms.",
+      result: ["Runs daily for the agency", "Every lead saved with its source, score and status", "First messages offer a project that actually fits the buyer"],
+    },
   },
   {
     id: "social-automation",
@@ -499,6 +522,11 @@ export const PROJECTS: Project[] = [
     delivered: "Shipped",
     category: "Open Source",
     thumb: "social-automation",
+    caseStudy: {
+      problem: "Following up on six social platforms by hand does not scale, and replies arrive late or not at all.",
+      solution: "One AI assistant that works through a single MCP hub: it watches for buying signals, replies in the person's language, publishes on a schedule and logs qualified leads, with daily limits and human-safe pacing built in.",
+      result: ["Runs daily across six platforms", "Comments, messages, posts and lead capture from one place", "Built-in limits keep the accounts safe"],
+    },
   },
   {
     id: "swipi",
@@ -564,6 +592,11 @@ export const PROJECTS: Project[] = [
     demoUrl: "https://www.msndevelopments.com/",
     thumb: "msn-developments",
     image: "/project-msn-developments.jpg",
+    caseStudy: {
+      problem: "A boutique Dubai developer needed a site that sells the address before the apartment, and gives people a reason to come back between launches.",
+      solution: "A Next.js site with full-bleed imagery, restrained typography, a browsable project portfolio, an ongoing market-insights media centre, and careers and enquiry pages.",
+      result: ["Live at msndevelopments.com", "Portfolio, news and careers in one site", "Easy to extend as new projects launch"],
+    },
   },
   {
     id: "ere-group",
@@ -582,6 +615,11 @@ export const PROJECTS: Project[] = [
     demoUrl: "https://www.eregroup.ae/",
     thumb: "ere-group",
     image: "/project-ere-group.jpg",
+    caseStudy: {
+      problem: "A licensed Dubai brokerage needed its site to turn visitors into consultation bookings.",
+      solution: "A Next.js site where listings, the developer directory and market-insight posts all lead to booking a consultation, with newsletter capture and room to grow as inventory changes.",
+      result: ["Live at eregroup.ae", "Every page leads to a booking", "Listings and developers can be added over time"],
+    },
   },
   {
     id: "shario",

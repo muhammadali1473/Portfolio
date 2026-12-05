@@ -95,7 +95,7 @@ export default async function ProjectPage({ params }: Props) {
                   href="/contact"
                   className="inline-flex items-center border border-ink px-6 py-4 text-xs sm:text-[11px] font-medium uppercase tracking-[0.22em] text-ink transition-colors hover:bg-ink hover:text-paper-2"
                 >
-                  Contact Me
+                  Book a free call
                 </Link>
                 {project.repoUrl && (
                   <a
@@ -145,6 +145,28 @@ export default async function ProjectPage({ params }: Props) {
             />
           </div>
 
+          {/* Case study: problem, what I built, result */}
+          {project.caseStudy && (
+            <div className="mt-12 grid gap-8 border-t border-neutral-300 pt-10 md:grid-cols-3">
+              <CaseBlock label="The problem">
+                <p>{project.caseStudy.problem}</p>
+              </CaseBlock>
+              <CaseBlock label="What I built">
+                <p>{project.caseStudy.solution}</p>
+              </CaseBlock>
+              <CaseBlock label="The result">
+                <ul className="space-y-2">
+                  {project.caseStudy.result.map((r) => (
+                    <li key={r} className="flex gap-2">
+                      <span aria-hidden className="mt-[0.55em] h-1 w-1 shrink-0 rounded-full bg-ink" />
+                      {r}
+                    </li>
+                  ))}
+                </ul>
+              </CaseBlock>
+            </div>
+          )}
+
           {/* Story */}
           <div className="mx-auto mt-12 max-w-2xl">
             <p className="text-[15px] leading-relaxed text-neutral-600">
@@ -154,9 +176,27 @@ export default async function ProjectPage({ params }: Props) {
               Outcome — {project.outcome}
             </p>
           </div>
+
+          <div className="mx-auto mt-14 flex max-w-2xl flex-col items-start gap-3 border-t border-neutral-300 pt-8 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-lg font-light text-ink">Want something like this for your business?</p>
+            <DarkButton href="/contact" className="px-8">
+              Book a free call
+            </DarkButton>
+          </div>
         </div>
       </div>
     </div>
+  );
+}
+
+function CaseBlock({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <section>
+      <h2 className="text-xs sm:text-[11px] font-medium uppercase tracking-[0.22em] text-neutral-500">
+        {label}
+      </h2>
+      <div className="mt-3 text-[15px] leading-relaxed text-neutral-700">{children}</div>
+    </section>
   );
 }
 

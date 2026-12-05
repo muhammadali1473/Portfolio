@@ -134,7 +134,7 @@ export default async function PlatformPage({ params }: Props) {
               voice and pacing to your audience. After that it runs every day.
             </p>
             <DarkButton href="/contact" className="mt-8 px-10 py-5">
-              Start a conversation
+              Book a free call
             </DarkButton>
           </section>
 

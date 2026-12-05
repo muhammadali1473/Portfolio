@@ -189,7 +189,7 @@ export default function AutomationPage() {
               pacing to your audience — then it runs every day.
             </p>
             <DarkButton href="/contact" className="mt-8 px-10 py-5">
-              Start a conversation
+              Book a free call
             </DarkButton>
             <Link
               href="/projects/social-automation"

@@ -272,10 +272,10 @@ export function PortfolioNav() {
         </nav>
         <div className="flex items-center gap-2">
           <a
-            href="#contact"
+            href="/contact"
             className="group inline-flex items-center gap-2 whitespace-nowrap bg-ink px-3.5 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-paper-2 transition-colors hover:bg-black sm:px-6 sm:py-4 sm:text-[11px] sm:tracking-[0.24em]"
           >
-            Let&apos;s Talk
+            Book a free call
             <ArrowUpRight
               size={14}
               className="hidden transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:block"
@@ -493,8 +493,8 @@ export function PortfolioHero() {
             your own documents, follow-ups that run on their own, and sites
             people can find on Google and in AI answers.
           </p>
-          <DarkButton href="#contact" className="mt-6">
-            Let&apos;s collaborate
+          <DarkButton href="/contact" className="mt-6">
+            Book a free call
           </DarkButton>
         </motion.div>
 
@@ -688,7 +688,7 @@ export function ContactCTA() {
       </Reveal>
       <Reveal delay={0.24}>
         <DarkButton href="/contact" className="mt-8 px-10 py-5">
-          Contact Me
+          Book a free call
         </DarkButton>
       </Reveal>
     </section>
