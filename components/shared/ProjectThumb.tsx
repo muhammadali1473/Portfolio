@@ -19,8 +19,11 @@ import {
   CoachingSite,
   FastApiDocs,
   HealthChatSite,
+  HuggingFaceSpace,
   LangChainCode,
   LangGraphView,
+  ModelLab,
+  OllamaLocal,
   RealEstateSite,
   SeoMock,
   TherapySite,
@@ -102,6 +105,12 @@ function mockFor(slug: string, title: string) {
       return <LangChainCode title={title} />;
     case "langgraph":
       return <LangGraphView title={title} />;
+    case "huggingface":
+      return <HuggingFaceSpace title={title} />;
+    case "ollama":
+      return <OllamaLocal title={title} />;
+    case "model-lab":
+      return <ModelLab title={title} />;
     case "fastapi":
       return <FastApiDocs title={title} />;
     case "dubai-real-estate":

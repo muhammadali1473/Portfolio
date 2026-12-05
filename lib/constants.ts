@@ -182,6 +182,7 @@ export const TECH_STACK: TechCategory[] = [
       { name: "Claude / OpenAI", level: 5, brand: "anthropic" },
       { name: "LangChain", level: 4, brand: "langchain" },
       { name: "Hugging Face", level: 4, brand: "huggingface" },
+      { name: "Ollama (local LLMs)", level: 4 },
       { name: "MCP Protocol", level: 5, brand: "mcp" },
     ],
   },
@@ -481,6 +482,78 @@ export const PROJECTS: Project[] = [
     category: "Open Source",
     repoUrl: "https://github.com/muhammadali1473",
     thumb: "fastapi",
+  },
+  {
+    id: "huggingface-llm-app",
+    title: "Hugging Face LLM App",
+    summary:
+      "A web app that runs an open-source language model from Hugging Face, so you can summarise or rewrite text without paying per request.",
+    description:
+      "An app built on open models from the Hugging Face Hub, with a simple interface anyone can use and an API behind it.",
+    story:
+      "Hosted AI is not always the right fit: costs add up, and some data should not leave your servers. This app uses an open-source model from the Hugging Face Hub through the Transformers library, with a clean Gradio interface on top. Switching to a different model is a one-line change, so it is easy to try what works best for the job.",
+    tech: ["Python", "Hugging Face", "Transformers", "Gradio"],
+    status: "shipped",
+    outcome: "Personal project, built to test open models on real tasks",
+    client: "Personal project",
+    role: "Solo developer",
+    delivered: "Shipped",
+    category: "Open Source",
+    repoUrl: "https://github.com/muhammadali1473",
+    thumb: "huggingface",
+    caseStudy: {
+      problem: "Paid AI APIs charge for every request, and some documents should never leave your own servers.",
+      solution: "An app that runs an open-source model from the Hugging Face Hub behind a simple interface, with the model easy to swap for another.",
+      result: ["Uses open models with no per-request fee", "Switch models with a one-line change", "Data can stay on your own machine"],
+    },
+  },
+  {
+    id: "ollama-local-llm",
+    title: "Local LLM Chat with Ollama",
+    summary:
+      "A private AI assistant that runs open models like Llama 3 and Mistral on your own computer, so nothing is sent to the cloud.",
+    description:
+      "A chat tool built on Ollama that runs open-source models locally. It works offline and keeps every conversation on your own machine.",
+    story:
+      "Some work cannot be pasted into a cloud chatbot: contracts, client data, internal notes. This project uses Ollama to run open models such as Llama 3, Mistral and Gemma directly on a laptop or server, with a small Python and FastAPI layer so other apps can talk to them. You pick the model for the job, and your data stays where it is.",
+    tech: ["Ollama", "Llama 3", "Python", "FastAPI"],
+    status: "shipped",
+    outcome: "Personal project, runs fully offline",
+    client: "Personal project",
+    role: "Solo developer",
+    delivered: "Shipped",
+    category: "Open Source",
+    repoUrl: "https://github.com/muhammadali1473",
+    thumb: "ollama",
+    caseStudy: {
+      problem: "Contracts, client data and internal notes cannot safely be pasted into a cloud chatbot.",
+      solution: "A chat tool built on Ollama that runs open models locally, with a small FastAPI layer so other apps can use them.",
+      result: ["Runs offline on your own machine", "No data leaves your computer", "Choose Llama 3, Mistral, Gemma or others per task"],
+    },
+  },
+  {
+    id: "open-model-lab",
+    title: "Open-Source Model Lab",
+    summary:
+      "Run one prompt through several open-source models side by side, so you can pick the best one for a job before you build on it.",
+    description:
+      "A comparison tool that sends the same prompt to Llama, Mistral and Gemma and shows the answers next to each other.",
+    story:
+      "Choosing a model by reading benchmarks only goes so far. This lab sends the same prompt, with the same settings, to several open models and puts the answers in columns. Quality and speed are easy to judge by eye, and the winner for your task is usually clear in a few minutes. I use it before starting any client project that needs an open model.",
+    tech: ["Python", "Ollama", "Hugging Face", "FastAPI"],
+    status: "shipped",
+    outcome: "Personal tool used to pick models before client builds",
+    client: "Personal project",
+    role: "Solo developer",
+    delivered: "Shipped",
+    category: "Open Source",
+    repoUrl: "https://github.com/muhammadali1473",
+    thumb: "model-lab",
+    caseStudy: {
+      problem: "Benchmarks do not tell you which model is best for your own task.",
+      solution: "A lab that sends one prompt to several open models with the same settings and shows the answers side by side.",
+      result: ["Compare Llama, Mistral and Gemma in one view", "Pick a model by testing it on your real task", "Used before client projects that need an open model"],
+    },
   },
   {
     id: "lead-crm",
@@ -987,6 +1060,9 @@ export const FEATURED_PROJECTS = [
   "langchain-app",
   "langgraph-agent",
   "fastapi-backend",
+  "huggingface-llm-app",
+  "ollama-local-llm",
+  "open-model-lab",
   "lead-crm",
   "swipi",
   "spendwise",
@@ -1007,6 +1083,10 @@ export const CLIENT_DELIVERABLES = PROJECTS.filter(
  */
 export const EXPERIENCE_CAPABILITIES: string[] = [
   "Business Automation",
+  "AI Agents & RAG",
+  "Open-Source LLMs",
+  "Local Models (Ollama)",
+  "Hugging Face",
   "Websites",
   "Web & Mobile Apps",
   "SEO & AEO",

@@ -736,3 +736,240 @@ export function FastApiDocs({ title }: MockProps) {
     </Scaled>
   );
 }
+
+/* ── Open-source LLM projects: Hugging Face, Ollama and a model lab ─────── */
+export function HuggingFaceSpace({ title }: MockProps) {
+  return (
+    <Scaled>
+      <Chrome url="huggingface.co/spaces/muhammad/text-summarizer">
+        <div className="flex h-full flex-col bg-[#fffdf7] px-5 py-2.5">
+          <div className="flex items-center gap-2">
+            <span className="grid h-6 w-6 place-items-center rounded-md bg-[#ffd21e] text-[13px]">&#9786;</span>
+            <span className="text-[13px] font-semibold text-[#1f2937]">text-summarizer</span>
+            <span className="flex items-center gap-1 rounded-full bg-[#dcfce7] px-2 py-0.5 text-[9px] font-medium text-[#166534]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#22c55e]" /> Running
+            </span>
+            <span className="ml-auto rounded-md border border-[#e5e7eb] bg-white px-2 py-0.5 text-[9px] text-[#4b5563]">
+              App &middot; Files &middot; Community
+            </span>
+          </div>
+
+          <div className="mt-2.5 grid grid-cols-2 gap-3">
+            <div className="rounded-xl border border-[#e5e7eb] bg-white p-3">
+              <div className="text-[9px] font-semibold uppercase tracking-wider text-[#6b7280]">Input text</div>
+              <p className="mt-1.5 text-[10px] leading-relaxed text-[#374151]">
+                Open-source language models can now run on a single laptop. Teams use them to summarise documents,
+                answer questions and draft replies without sending private data to a third party, which matters in
+                healthcare, legal and finance&hellip;
+              </p>
+              <div className="mt-2.5 flex items-center gap-2">
+                <span className="rounded-md bg-[#ff9d00] px-3 py-1 text-[10px] font-semibold text-white">Summarise</span>
+                <span className="text-[9px] text-[#9ca3af]">Clear</span>
+              </div>
+            </div>
+            <div className="rounded-xl border border-[#e5e7eb] bg-white p-3">
+              <div className="flex items-center justify-between">
+                <span className="text-[9px] font-semibold uppercase tracking-wider text-[#6b7280]">Summary</span>
+                <span className="rounded bg-[#fff3c4] px-1.5 py-0.5 font-mono text-[8px] text-[#92400e]">open model</span>
+              </div>
+              <ul className="mt-1.5 space-y-1.5 text-[10px] leading-snug text-[#374151]">
+                <li>&bull; Open-source LLMs now run on a single laptop.</li>
+                <li>&bull; They can summarise, answer questions and draft replies.</li>
+                <li>&bull; Private data stays in-house, useful in regulated fields.</li>
+              </ul>
+              <div className="mt-2.5 text-[9px] text-[#9ca3af]">Generated with a Hugging Face model</div>
+            </div>
+          </div>
+
+          <div className="mt-2.5 grid grid-cols-3 gap-3 rounded-xl border border-[#e5e7eb] bg-white p-3">
+            <div>
+              <div className="text-[8px] font-semibold uppercase tracking-wider text-[#6b7280]">Model</div>
+              <div className="mt-1 flex items-center justify-between rounded-md border border-[#e5e7eb] px-2 py-1 font-mono text-[9px] text-[#374151]">
+                open-summariser <span className="text-[#9ca3af]">&#9662;</span>
+              </div>
+            </div>
+            <div>
+              <div className="text-[8px] font-semibold uppercase tracking-wider text-[#6b7280]">Length</div>
+              <div className="mt-1 flex overflow-hidden rounded-md border border-[#e5e7eb] text-center text-[9px]">
+                {["Short", "Medium", "Long"].map((l, i) => (
+                  <span key={l} className={`flex-1 py-1 ${i === 1 ? "bg-[#ff9d00] font-medium text-white" : "text-[#4b5563]"}`}>
+                    {l}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div>
+              <div className="text-[8px] font-semibold uppercase tracking-wider text-[#6b7280]">Creativity</div>
+              <div className="mt-2.5 h-1 rounded-full bg-[#e5e7eb]">
+                <div className="relative h-full w-[35%] rounded-full bg-[#ff9d00]">
+                  <span className="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-[#ff9d00] bg-white" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-auto flex items-center justify-between border-t border-[#f0e9d0] pt-2 text-[8.5px] text-[#9ca3af]">
+            <span>Built with Gradio &middot; Running on CPU</span>
+            <span>Duplicate this Space</span>
+          </div>
+        </div>
+      </Chrome>
+      <span className="sr-only">{title}</span>
+    </Scaled>
+  );
+}
+
+export function OllamaLocal({ title }: MockProps) {
+  return (
+    <Scaled>
+      <Window title="Terminal — ollama">
+        <div className="grid h-full grid-cols-[1.6fr_1fr]">
+          <div className="p-3 font-mono text-[9.5px] leading-[1.65]">
+            <div className="text-[#7ee787]">$ ollama pull llama3</div>
+            <div className="text-white/50">pulling manifest &hellip; done</div>
+            <div className="text-white/50">verifying sha256 digest &hellip; done</div>
+            <div className="text-white/50">success</div>
+            <div className="mt-2 text-[#7ee787]">$ ollama run llama3</div>
+            <div className="mt-1 text-[#79c0ff]">&gt;&gt;&gt; Summarise this contract in 3 bullet points</div>
+            <div className="mt-1 text-white/85">
+              &bull; Either side can end it with 30 days&apos; written notice.
+              <br />
+              &bull; Payment is due 14 days after each invoice.
+              <br />
+              &bull; Work created belongs to the client once paid.
+            </div>
+            <div className="mt-2 text-[#79c0ff]">&gt;&gt;&gt; Draft a polite reply asking for the signed copy</div>
+            <div className="mt-1 text-white/85">
+              Hi, thanks for sending this over. Could you please return the signed copy when you have a moment? Many thanks.
+            </div>
+            <div className="mt-2 text-[#79c0ff]">
+              &gt;&gt;&gt; <span className="inline-block h-2.5 w-1.5 translate-y-[1px] bg-white/80" />
+            </div>
+          </div>
+          <div className="border-l border-white/10 bg-[#0b0f14] p-3">
+            <div className="text-[8px] uppercase tracking-[0.18em] text-white/40">Installed models</div>
+            {[
+              ["llama3", true],
+              ["mistral", false],
+              ["gemma", false],
+              ["qwen", false],
+            ].map(([n, on]) => (
+              <div key={String(n)} className="mt-1.5 flex items-center gap-2 rounded bg-white/5 px-2 py-1.5">
+                <span className={`h-1.5 w-1.5 rounded-full ${on ? "bg-[#3fb950]" : "bg-white/25"}`} />
+                <span className="font-mono text-[9.5px] text-white/85">{n}</span>
+                {on && <span className="ml-auto text-[8px] text-[#3fb950]">running</span>}
+              </div>
+            ))}
+            <div className="mt-3 text-[8px] uppercase tracking-[0.18em] text-white/40">Resources</div>
+            {[
+              ["Memory", "w-[58%]"],
+              ["CPU", "w-[34%]"],
+              ["GPU", "w-[72%]"],
+            ].map(([l, w]) => (
+              <div key={l} className="mt-1.5">
+                <div className="text-[8px] text-white/55">{l}</div>
+                <div className="mt-0.5 h-1 rounded-full bg-white/10">
+                  <div className={`h-full rounded-full bg-[#3fb950] ${w}`} />
+                </div>
+              </div>
+            ))}
+            <div className="mt-3 rounded-md border border-[#3fb950]/30 bg-[#3fb950]/10 p-2 text-[8.5px] leading-snug text-[#7ee787]">
+              Runs on this machine. No data leaves it.
+            </div>
+          </div>
+        </div>
+      </Window>
+      <span className="sr-only">{title}</span>
+    </Scaled>
+  );
+}
+
+export function ModelLab({ title }: MockProps) {
+  const models = [
+    {
+      n: "Llama 3",
+      by: "Meta",
+      a: "A VPN encrypts your connection and hides your IP, so others on the network cannot read your traffic.",
+      c: "#2563eb",
+      q: 90,
+      s: 70,
+    },
+    {
+      n: "Mistral",
+      by: "Mistral AI",
+      a: "It creates a private, encrypted tunnel between your device and a server, protecting what you send.",
+      c: "#ea580c",
+      q: 80,
+      s: 90,
+    },
+    {
+      n: "Gemma",
+      by: "Google",
+      a: "A VPN routes your internet traffic through a secure server so your activity and location stay private.",
+      c: "#0d9488",
+      q: 75,
+      s: 80,
+    },
+  ];
+  return (
+    <Scaled>
+      <Chrome url="model-lab.example">
+        <div className="flex h-full flex-col bg-[#f8fafc] px-5 py-2.5">
+          <div className="flex items-center gap-2 rounded-lg border border-[#e2e8f0] bg-white px-3 py-1.5 text-[11px] text-[#0f172a] shadow-sm">
+            <span className="text-[#94a3b8]">Prompt</span>
+            Explain what a VPN does in one sentence.
+            <span className="ml-auto rounded-md bg-[#0f172a] px-2.5 py-1 text-[9px] font-medium text-white">Run all</span>
+          </div>
+          <div className="mt-2.5 grid grid-cols-3 gap-2.5">
+            {models.map((m) => (
+              <div key={m.n} className="rounded-xl border border-[#e2e8f0] bg-white p-2.5 shadow-sm">
+                <div className="flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full" style={{ background: m.c }} />
+                  <span className="text-[11px] font-semibold text-[#0f172a]">{m.n}</span>
+                  <span className="ml-auto text-[8px] text-[#94a3b8]">{m.by}</span>
+                </div>
+                <p className="mt-1.5 text-[9.5px] leading-snug text-[#334155]">{m.a}</p>
+                <div className="mt-2.5 space-y-1.5">
+                  {[
+                    ["Quality", m.q],
+                    ["Speed", m.s],
+                  ].map(([l, v]) => (
+                    <div key={String(l)}>
+                      <div className="flex justify-between text-[8px] text-[#64748b]">
+                        <span>{l}</span>
+                      </div>
+                      <div className="h-1 rounded-full bg-[#e2e8f0]">
+                        <div className="h-full rounded-full" style={{ width: `${v}%`, background: m.c }} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-2.5 flex items-center gap-2 rounded-lg border border-[#bbf7d0] bg-[#f0fdf4] px-3 py-1.5 text-[10px] text-[#166534]">
+            <span className="grid h-4 w-4 place-items-center rounded-full bg-[#22c55e] text-[9px] text-white">&#10003;</span>
+            Best for this prompt: <span className="font-semibold">Llama 3</span>
+            <span className="ml-auto text-[#4d7c5f]">clearest answer</span>
+          </div>
+
+          <div className="mt-2.5 rounded-lg border border-[#e2e8f0] bg-white">
+            <div className="grid grid-cols-[1fr_auto] border-b border-[#e2e8f0] px-3 py-1.5 text-[8px] font-semibold uppercase tracking-wider text-[#94a3b8]">
+              <span>Recent runs</span>
+              <span>Winner</span>
+            </div>
+            {[
+              ["Summarise this email", "Mistral"],
+            ].map(([p, w]) => (
+              <div key={p} className="grid grid-cols-[1fr_auto] px-3 py-1.5 text-[9.5px] text-[#334155]">
+                <span>{p}</span>
+                <span className="font-medium text-[#0f172a]">{w}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Chrome>
+      <span className="sr-only">{title}</span>
+    </Scaled>
+  );
+}
