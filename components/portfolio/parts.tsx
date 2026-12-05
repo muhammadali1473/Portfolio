@@ -412,11 +412,12 @@ export function PortfolioHero() {
         </motion.svg>
       </div>
 
-      {/* Ghost portrait, mirrored and faded, as on the banner */}
+      {/* Ghost portrait, mirrored and faded, as on the banner. Fixed to the
+          viewport (like CloudBackdrop) so it stays put while the page scrolls. */}
       <motion.div
         aria-hidden
         style={{ x: ghostX, y: ghostY }}
-        className="pointer-events-none absolute bottom-0 -left-[6%] hidden h-[98%] lg:block"
+        className="pointer-events-none fixed bottom-0 -left-[18vw] -z-10 h-[62vh] sm:-left-[8vw] sm:h-[72vh] lg:left-[max(0px,calc(50vw-610px-4vw))] lg:h-[min(88vh,680px)]"
       >
         <motion.div
           initial={reduce ? false : { opacity: 0, x: -40 }}

@@ -390,6 +390,81 @@ export const PROJECTS: Project[] = [
     image: "/project-rag-chatbot.png",
   },
   {
+    id: "health-ai-chatbot",
+    title: "Health AI Chatbot",
+    summary:
+      "An AI chatbot for a healthcare client that answers patient questions in plain language and points them to the right next step.",
+    description:
+      "A chatbot built for a health client. It answers common questions from the client's own approved content, keeps the conversation in context, and hands over to a person when a question needs one.",
+    story:
+      "Health is a place where a made-up answer does real harm, so this bot is built to stay inside what the client has approved. It answers from their own content, says plainly when it doesn't know, and never presents itself as a doctor. Questions that need a person, such as booking or anything urgent, are passed on instead of guessed at. The client gets a bot that takes the repetitive questions off their team without taking risks with patients.",
+    tech: ["Python", "FastAPI", "LangChain", "RAG"],
+    status: "shipped",
+    outcome: "Delivered for a healthcare client",
+    client: "Healthcare client",
+    role: "Solo developer",
+    delivered: "Shipped",
+    category: "Client",
+    thumb: "health-chatbot",
+  },
+  {
+    id: "langchain-app",
+    title: "LangChain AI App",
+    summary:
+      "An LLM app built with LangChain: prompts, memory and retrieval wired into one chain that answers from your own data.",
+    description:
+      "LangChain used to connect a language model to documents, memory and tools, so answers come from real data and stay in context across a conversation.",
+    story:
+      "LangChain is the glue in most of the assistants I build. A retriever pulls the relevant passages, a prompt template keeps the model on task, and conversation memory carries context from one turn to the next. Keeping each piece separate makes the app easy to test, swap models in, and extend with new tools later.",
+    tech: ["Python", "LangChain", "RAG", "Vector search"],
+    status: "shipped",
+    outcome: "Pattern used across my chatbot projects",
+    client: "Personal / OSS",
+    role: "Solo developer",
+    delivered: "Shipped",
+    category: "Open Source",
+    repoUrl: "https://github.com/muhammadali1473",
+    thumb: "langchain",
+  },
+  {
+    id: "langgraph-agent",
+    title: "LangGraph AI Agent",
+    summary:
+      "A multi-step AI agent built as a LangGraph state machine: it plans, calls tools, checks its work and loops until the job is done.",
+    description:
+      "LangGraph models the agent as a graph of steps with shared state, so it can branch, retry and pause for a human instead of running as one long prompt.",
+    story:
+      "A single prompt breaks down once a task has several steps. LangGraph lets me lay the agent out as nodes and edges: decide, call a tool, check the result, then either finish or go round again. State is explicit, so I can see what the agent knew at each step, add a human approval point where it matters, and resume after a failure rather than start over.",
+    tech: ["Python", "LangGraph", "LangChain", "Tool calling"],
+    status: "shipped",
+    outcome: "Agent workflow pattern for multi-step tasks",
+    client: "Personal / OSS",
+    role: "Solo developer",
+    delivered: "Shipped",
+    category: "Open Source",
+    repoUrl: "https://github.com/muhammadali1473",
+    thumb: "langgraph",
+  },
+  {
+    id: "fastapi-backend",
+    title: "FastAPI AI Backend",
+    summary:
+      "A fast, typed Python API that puts AI models, agents and data behind clean endpoints a web or mobile app can call.",
+    description:
+      "FastAPI service with validated requests, streaming responses, authentication and async calls to LLM providers, ready to sit behind a frontend.",
+    story:
+      "Most AI features need a proper backend behind them. I build these in FastAPI: Pydantic models check every request, endpoints stream tokens back as they are generated, and async handling keeps it responsive under load. The auto-generated docs let a frontend developer start using it straight away.",
+    tech: ["Python", "FastAPI", "Pydantic", "Async", "Streaming"],
+    status: "shipped",
+    outcome: "Backend for my AI chatbots and MCP servers",
+    client: "Personal / OSS",
+    role: "Solo developer",
+    delivered: "Shipped",
+    category: "Open Source",
+    repoUrl: "https://github.com/muhammadali1473",
+    thumb: "fastapi",
+  },
+  {
     id: "lead-crm",
     title: "AI Lead CRM for Real Estate",
     summary:
@@ -579,7 +654,6 @@ export const PROJECTS: Project[] = [
     delivered: "Shipped",
     category: "Client",
     thumb: "seo",
-    image: "/project-website-seo.jpg",
   },
   {
     id: "website-aeo",
@@ -871,6 +945,10 @@ export const FEATURED_PROJECTS = [
   "x-mcp-builder",
   "ai-chatbot",
   "rag-chatbot",
+  "health-ai-chatbot",
+  "langchain-app",
+  "langgraph-agent",
+  "fastapi-backend",
   "lead-crm",
   "swipi",
   "spendwise",

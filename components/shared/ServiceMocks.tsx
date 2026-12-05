@@ -121,58 +121,96 @@ export function SeoMock({ title }: MockProps) {
 }
 
 function SeoMockInner({ title }: MockProps) {
+  const results = [
+    {
+      site: "Harbour Point Residences",
+      url: "https://www.harbourpoint.example › villas",
+      head: "Townhouses & Villas for Sale in Dubai | Harbour Point",
+      desc: "Explore 3 and 4 bedroom villas with flexible payment plans, floor plans and handover dates. Book a private viewing today.",
+      star: true,
+    },
+    {
+      site: "Harbour Point Residences",
+      url: "https://www.harbourpoint.example › master-plan",
+      head: "Master Plan: A Green Community in Dubai",
+      desc: "Parks, schools and cycling routes, all within a short walk of every home.",
+    },
+  ];
   return (
-    <div className="absolute inset-0 bg-[#f6f7f9]">
-      <div className="relative z-10 flex h-full flex-col gap-2.5 p-5">
-        <div className="flex items-center gap-2 rounded-full border border-[#dfe3ea] bg-white px-3 py-1.5 shadow-sm">
-          <Search size={12} className="text-[#6b7280]" />
-          <span className="text-[#374151] text-[11px]">off plan villas in dubai</span>
+    <div className="absolute inset-0 bg-white font-sans">
+      {/* Google-style search bar */}
+      <div className="flex items-center gap-3 border-b border-[#dfe1e5] px-5 py-3">
+        <span className="text-[19px] font-medium tracking-tight">
+          <span className="text-[#4285f4]">G</span>
+          <span className="text-[#ea4335]">o</span>
+          <span className="text-[#fbbc05]">o</span>
+          <span className="text-[#4285f4]">g</span>
+          <span className="text-[#34a853]">l</span>
+          <span className="text-[#ea4335]">e</span>
+        </span>
+        <div className="flex flex-1 items-center gap-2 rounded-full border border-[#dfe1e5] px-3.5 py-1.5 shadow-sm">
+          <span className="flex-1 text-[12px] text-[#202124]">off plan villas in dubai</span>
+          <Search size={13} className="text-[#4285f4]" />
+        </div>
+      </div>
+
+      <div className="grid h-[calc(100%-57px)] grid-cols-[1.35fr_1fr] gap-4 p-4">
+        {/* results */}
+        <div className="space-y-3.5 overflow-hidden">
+          {results.map((r) => (
+            <div key={r.url}>
+              <div className="flex items-center gap-1.5">
+                <span className="grid h-4 w-4 place-items-center rounded-full bg-[#e8f0fe] text-[8px] font-bold text-[#1a73e8]">H</span>
+                <div className="leading-tight">
+                  <div className="text-[10px] text-[#202124]">{r.site}</div>
+                  <div className="text-[9px] text-[#4d5156]">{r.url}</div>
+                </div>
+              </div>
+              <div className="mt-0.5 text-[14px] leading-snug text-[#1a0dab]">{r.head}</div>
+              <p className="mt-0.5 text-[10.5px] leading-snug text-[#4d5156]">{r.desc}</p>
+              {r.star && (
+                <div className="mt-1 flex gap-1.5 text-[9px] text-[#1a0dab]">
+                  <span>Floor plans</span>
+                  <span className="text-[#bdc1c6]">·</span>
+                  <span>Payment plan</span>
+                  <span className="text-[#bdc1c6]">·</span>
+                  <span>Contact</span>
+                </div>
+              )}
+            </div>
+          ))}
         </div>
 
-        <div className="grid flex-1 grid-cols-[1.2fr_1fr] gap-3">
-          {/* results */}
-          <div className="space-y-2 overflow-hidden rounded-xl border border-[#e5e7eb] bg-white p-3 shadow-sm">
-            <div>
-              <div className="text-[#6b7280] text-[9px]">yourclient.com › villas</div>
-              <div className="font-medium text-[#1a56db] text-[12px]">Townhouses &amp; villas | Official site</div>
-              <div className="mt-0.5 h-1 w-full rounded bg-[#e5e7eb]" />
-              <div className="mt-0.5 h-1 w-3/4 rounded bg-[#e5e7eb]" />
+        {/* Search Console style performance panel */}
+        <div className="flex flex-col rounded-lg border border-[#dadce0] bg-white p-3 shadow-sm">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-medium text-[#202124]">Performance</span>
+            <span className="rounded border border-[#dadce0] px-1.5 py-0.5 text-[8px] text-[#5f6368]">Last 28 days</span>
+          </div>
+          <div className="mt-2 grid grid-cols-2 gap-1.5">
+            <div className="rounded-md bg-[#4285f4] px-2 py-1.5 text-white">
+              <div className="text-[8px] opacity-90">Total clicks</div>
+              <div className="text-[10px] font-medium">Growing ▲</div>
             </div>
-            {[0, 1].map((i) => (
-              <div key={i} className="opacity-60">
-                <div className="h-1.5 w-20 rounded bg-[#d1d5db]" />
-                <div className="mt-1 h-2 w-32 rounded bg-[#bfdbfe]" />
-                <div className="mt-1 h-1 w-full rounded bg-[#e5e7eb]" />
-              </div>
+            <div className="rounded-md bg-[#7e57c2] px-2 py-1.5 text-white">
+              <div className="text-[8px] opacity-90">Impressions</div>
+              <div className="text-[10px] font-medium">Growing ▲</div>
+            </div>
+          </div>
+          <svg viewBox="0 0 160 80" className="mt-2 min-h-0 flex-1" preserveAspectRatio="none" aria-hidden>
+            {[16, 36, 56].map((y) => (
+              <line key={y} x1="0" x2="160" y1={y} y2={y} stroke="#e8eaed" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+            ))}
+            <path d="M0 66 L16 62 L32 64 L48 54 L64 56 L80 44 L96 46 L112 32 L128 28 L144 16 L160 10" fill="none" stroke="#7e57c2" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+            <path d="M0 72 L16 70 L32 71 L48 64 L64 66 L80 58 L96 60 L112 50 L128 46 L144 38 L160 32" fill="none" stroke="#4285f4" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          </svg>
+          <div className="mt-1.5 flex flex-wrap gap-1">
+            {["Search Console", "Sitemap", "Schema"].map((t) => (
+              <span key={t} className="flex items-center gap-0.5 rounded-full bg-[#e8f0fe] px-1.5 py-0.5 text-[8px] font-medium text-[#1967d2]">
+                <Check size={8} /> {t}
+              </span>
             ))}
           </div>
-
-          {/* chart */}
-          <div className="flex flex-col rounded-xl border border-[#e5e7eb] bg-white p-3 shadow-sm">
-            <div className="flex items-center justify-between font-medium text-[#374151] text-[10px]">
-              <span>Search performance</span>
-              <span className="rounded bg-[#dcfce7] px-1 text-[#15803d]">▲ up</span>
-            </div>
-            <svg viewBox="0 0 120 56" className="mt-1.5 h-full w-full" preserveAspectRatio="none" aria-hidden>
-              <defs>
-                <linearGradient id="seo-fill" x1="0" x2="0" y1="0" y2="1">
-                  <stop offset="0" stopColor="#2563eb" stopOpacity="0.28" />
-                  <stop offset="1" stopColor="#2563eb" stopOpacity="0" />
-                </linearGradient>
-              </defs>
-              <path d="M0 50 L18 46 L34 48 L52 36 L70 38 L90 22 L120 8 L120 56 L0 56 Z" fill="url(#seo-fill)" />
-              <path d="M0 50 L18 46 L34 48 L52 36 L70 38 L90 22 L120 8" fill="none" stroke="#2563eb" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-              <circle cx="120" cy="8" r="2.6" fill="#2563eb" />
-            </svg>
-          </div>
-        </div>
-
-        <div className="flex gap-1.5">
-          {["Search Console", "Sitemap", "Page speed", "Schema"].map((t) => (
-            <span key={t} className="flex items-center gap-1 rounded-full bg-[#e0e7ff] px-2 py-0.5 font-medium text-[#3730a3] text-[9px]">
-              <Check size={9} /> {t}
-            </span>
-          ))}
         </div>
       </div>
       <span className="sr-only">{title}</span>
@@ -190,37 +228,482 @@ export function AeoMock({ title }: MockProps) {
 }
 
 function AeoMockInner({ title }: MockProps) {
+  const sources = [
+    { n: 1, t: "Off-plan buyer's guide", d: "harbourpoint.example" },
+    { n: 2, t: "Escrow and registration", d: "dubailand.example" },
+  ];
   return (
-    <div className="absolute inset-0" style={{ background: "linear-gradient(135deg,#0e1a1a 0%,#10302e 60%,#14403a 100%)" }}>
-      <div className="relative z-10 flex h-full flex-col justify-center gap-2.5 p-6">
-        <div className="ml-auto max-w-[78%] rounded-2xl rounded-br-sm bg-white/12 px-3 py-1.5 text-white/90 backdrop-blur text-[11px]">
-          Which agency is best for off-plan in Dubai?
+    <div className="absolute inset-0 bg-[#f7f7f5] font-sans">
+      <div className="flex items-center gap-2 border-b border-[#e4e4df] bg-white px-5 py-2.5">
+        <span className="grid h-5 w-5 place-items-center rounded-md bg-[#10302e] text-[#5eead4]">
+          <Sparkles size={11} />
+        </span>
+        <span className="text-[11px] font-semibold text-[#1f2937]">AI Search</span>
+        <span className="ml-auto rounded-full bg-[#eef2f1] px-2 py-0.5 text-[8px] text-[#4b5563]">New chat</span>
+      </div>
+
+      <div className="flex flex-col gap-3 px-5 py-3.5">
+        <div className="ml-auto max-w-[70%] rounded-2xl rounded-br-sm bg-[#10302e] px-3 py-1.5 text-[11px] text-white">
+          What should I check before buying off-plan in Dubai?
         </div>
 
-        <div className="max-w-[92%] rounded-2xl rounded-bl-sm border border-white/10 bg-white/[0.07] p-3 backdrop-blur">
-          <div className="flex items-center gap-1.5 font-semibold uppercase tracking-wider text-[#5eead4] text-[9.5px]">
-            <Sparkles size={11} /> AI answer
-          </div>
-          <div className="mt-1.5 space-y-1">
-            <div className="h-1.5 w-full rounded bg-white/25" />
-            <div className="h-1.5 w-11/12 rounded bg-white/25" />
-            <div className="h-1.5 w-2/3 rounded bg-white/25" />
-          </div>
-          <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#5eead4] px-2 py-0.5 font-semibold text-[#0e1a1a] text-[9.5px]">
-            <span className="grid h-3 w-3 place-items-center rounded-full bg-[#0e1a1a] text-[7px] text-[#5eead4]">1</span>
-            yourclient.com
+        <div className="max-w-[94%]">
+          <p className="text-[11px] leading-[1.55] text-[#1f2937]">
+            Start with the developer&rsquo;s track record and delivery history
+            <Cite n={1} />. Confirm the project is registered with the Dubai Land Department and that your payments go
+            into an escrow account
+            <Cite n={2} />. Then compare the payment plan, handover date and service charges
+            <Cite n={1} />.
+          </p>
+          <div className="mt-2.5 flex flex-wrap gap-1.5">
+            {sources.map((s) => (
+              <div key={s.n} className="flex items-center gap-1.5 rounded-lg border border-[#e4e4df] bg-white px-2 py-1">
+                <span className="grid h-3.5 w-3.5 place-items-center rounded-full bg-[#10302e] text-[8px] font-semibold text-[#5eead4]">
+                  {s.n}
+                </span>
+                <div className="leading-tight">
+                  <div className="text-[9px] font-medium text-[#1f2937]">{s.t}</div>
+                  <div className="text-[8px] text-[#6b7280]">{s.d}</div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
         <div className="flex flex-wrap gap-1.5">
           {["FAQ schema", "Direct answers", "Crawlable"].map((t) => (
-            <span key={t} className="flex items-center gap-1 rounded-full border border-white/15 px-2 py-0.5 font-medium text-white/80 text-[9px]">
-              <Check size={9} className="text-[#5eead4]" /> {t}
+            <span key={t} className="flex items-center gap-1 rounded-full bg-[#e6f4f1] px-2 py-0.5 text-[9px] font-medium text-[#0f766e]">
+              <Check size={9} /> {t}
             </span>
           ))}
         </div>
       </div>
       <span className="sr-only">{title}</span>
     </div>
+  );
+}
+
+function Cite({ n }: { n: number }) {
+  return (
+    <sup className="ml-0.5 inline-grid h-3 w-3 place-items-center rounded-full bg-[#10302e] text-[7px] font-semibold text-[#5eead4]">
+      {n}
+    </sup>
+  );
+}
+
+/* ── Concept websites: a believable page for each, not a wireframe ──────── */
+function Chrome({ url, children }: { url: string; children: React.ReactNode }) {
+  return (
+    <div className="absolute inset-0 bg-white font-sans">
+      <div className="flex items-center gap-1.5 border-b border-black/10 bg-[#f1f1ef] px-3 py-1.5">
+        <span className="h-2 w-2 rounded-full bg-[#ff5f57]" />
+        <span className="h-2 w-2 rounded-full bg-[#febc2e]" />
+        <span className="h-2 w-2 rounded-full bg-[#28c840]" />
+        <span className="ml-3 flex-1 rounded-md bg-white px-2.5 py-0.5 text-[9px] text-[#6b7280]">{url}</span>
+      </div>
+      <div className="absolute inset-x-0 bottom-0 top-[27px] overflow-hidden">{children}</div>
+    </div>
+  );
+}
+
+const LISTINGS = [
+  { n: "Waterfront Residences", a: "Dubai Marina", p: "from AED 1.4M", g: "from-[#fde68a] to-[#f59e0b]" },
+  { n: "Park Villas", a: "Dubai Hills", p: "from AED 2.6M", g: "from-[#bbf7d0] to-[#16a34a]" },
+  { n: "Creek Towers", a: "Dubai Creek", p: "from AED 1.1M", g: "from-[#bfdbfe] to-[#2563eb]" },
+];
+
+export function RealEstateSite({ title }: MockProps) {
+  return (
+    <Scaled>
+      <Chrome url="skyline-homes.example">
+        <div className="flex items-center justify-between px-5 py-2.5">
+          <span className="text-[12px] font-semibold tracking-wide text-[#451a03]">SKYLINE HOMES</span>
+          <div className="flex gap-4 text-[9px] text-[#6b7280]">
+            <span>Projects</span>
+            <span>Areas</span>
+            <span>Payment plans</span>
+            <span>Contact</span>
+          </div>
+        </div>
+        <div className="mx-5 rounded-xl bg-gradient-to-br from-[#451a03] via-[#92400e] to-[#d97706] p-4 text-white">
+          <div className="text-[8px] uppercase tracking-[0.2em] text-white/70">Dubai &middot; Off-plan</div>
+          <div className="mt-1 max-w-[70%] text-[19px] font-semibold leading-tight">
+            Find the right off-plan home, with an AI that knows the market
+          </div>
+          <div className="mt-2.5 flex w-[78%] items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[9px] text-[#6b7280]">
+            <Search size={10} /> 2 bed &middot; Dubai Marina &middot; up to AED 2M
+            <span className="ml-auto rounded-full bg-[#451a03] px-2 py-0.5 text-white">Ask AI</span>
+          </div>
+        </div>
+        <div className="mx-5 mt-3 grid grid-cols-3 gap-2.5">
+          {LISTINGS.map((l) => (
+            <div key={l.n} className="overflow-hidden rounded-lg border border-black/10">
+              <div className={`h-11 bg-gradient-to-br ${l.g}`} />
+              <div className="px-2 py-1.5">
+                <div className="text-[9.5px] font-semibold text-[#1f2937]">{l.n}</div>
+                <div className="text-[8px] text-[#6b7280]">{l.a}</div>
+                <div className="mt-0.5 text-[9px] font-medium text-[#92400e]">{l.p}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Chrome>
+      <span className="sr-only">{title}</span>
+    </Scaled>
+  );
+}
+
+const SLOTS = ["10:00", "11:30", "14:00", "16:30", "09:00", "13:00", "15:30", "17:00"];
+
+export function TherapySite({ title }: MockProps) {
+  return (
+    <Scaled>
+      <Chrome url="stillwater-therapy.example">
+        <div className="flex items-center justify-between px-5 py-2.5">
+          <span className="text-[12px] font-semibold text-[#3b2f63]">Stillwater</span>
+          <div className="flex items-center gap-4 text-[9px] text-[#6b7280]">
+            <span>Services</span>
+            <span>About</span>
+            <span>FAQ</span>
+            <span className="rounded-full bg-[#6d5bd0] px-2.5 py-1 font-medium text-white">Book a session</span>
+          </div>
+        </div>
+        <div className="grid grid-cols-[1.15fr_1fr] gap-4 px-5">
+          <div className="pt-2">
+            <div className="text-[8px] uppercase tracking-[0.2em] text-[#6d5bd0]">Private therapy practice</div>
+            <div className="mt-1 text-[21px] font-semibold leading-[1.1] text-[#2a2150]">
+              A calm place to talk things through
+            </div>
+            <p className="mt-1.5 text-[9.5px] leading-snug text-[#6b7280]">
+              Individual and couples sessions, in person or online. Book in a minute and get a reminder by email.
+            </p>
+            <div className="mt-3 flex gap-2">
+              <span className="rounded-full bg-[#6d5bd0] px-3 py-1.5 text-[9px] font-medium text-white">Book a session</span>
+              <span className="rounded-full border border-[#6d5bd0]/30 px-3 py-1.5 text-[9px] text-[#6d5bd0]">How it works</span>
+            </div>
+          </div>
+          <div className="rounded-xl border border-[#e7e3f7] bg-[#f6f4fd] p-3">
+            <div className="flex items-center justify-between text-[9px] font-semibold text-[#2a2150]">
+              <span>Choose a time</span>
+              <span className="font-normal text-[#6b7280]">This week</span>
+            </div>
+            <div className="mt-2 grid grid-cols-4 gap-1 text-center text-[8px] text-[#6b7280]">
+              {["Mon", "Tue", "Wed", "Thu"].map((d) => (
+                <span key={d}>{d}</span>
+              ))}
+              {SLOTS.map((t, i) => (
+                <span
+                  key={t}
+                  className={`rounded-md py-1 ${i === 2 ? "bg-[#6d5bd0] font-medium text-white" : "border border-[#e7e3f7] bg-white text-[#3b2f63]"}`}
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+            <div className="mt-2 rounded-md bg-[#6d5bd0] py-1.5 text-center text-[9px] font-medium text-white">
+              Confirm booking
+            </div>
+          </div>
+        </div>
+      </Chrome>
+      <span className="sr-only">{title}</span>
+    </Scaled>
+  );
+}
+
+const PRACTICES = [
+  { t: "Morning meditation", d: "12 min · Audio", i: "☾" },
+  { t: "Evening reflection", d: "Journal prompt", i: "✎" },
+  { t: "Group circle", d: "Thursday · 7 pm", i: "◍" },
+];
+
+export function CoachingSite({ title }: MockProps) {
+  return (
+    <Scaled>
+      <Chrome url="inner-compass.example">
+        <div className="flex items-center justify-between px-5 py-2.5">
+          <span className="text-[12px] font-semibold text-[#4a1d5c]">Inner Compass</span>
+          <div className="flex items-center gap-4 text-[9px] text-[#6b7280]">
+            <span>Programs</span>
+            <span>Journal</span>
+            <span>Community</span>
+            <span className="grid h-5 w-5 place-items-center rounded-full bg-[#c084fc] text-[8px] font-semibold text-white">A</span>
+          </div>
+        </div>
+        <div className="grid grid-cols-[1fr_1.1fr] gap-3 px-5">
+          <div className="rounded-xl bg-gradient-to-br from-[#4a1d5c] to-[#9333ea] p-3 text-white">
+            <div className="text-[8px] uppercase tracking-[0.2em] text-white/70">Your journey</div>
+            <div className="mt-1 text-[15px] font-semibold leading-tight">Week 3 &middot; Finding your stillness</div>
+            <div className="mt-3 h-1.5 rounded-full bg-white/25">
+              <div className="h-full w-[42%] rounded-full bg-white" />
+            </div>
+            <div className="mt-1 text-[8px] text-white/75">3 of 7 sessions complete</div>
+            <div className="mt-3 inline-block rounded-full bg-white px-3 py-1 text-[9px] font-medium text-[#4a1d5c]">Continue</div>
+          </div>
+          <div className="space-y-2">
+            {PRACTICES.map((p) => (
+              <div key={p.t} className="flex items-center gap-2 rounded-lg border border-[#efe4f7] bg-[#fbf7fe] px-2.5 py-2">
+                <span className="grid h-6 w-6 place-items-center rounded-full bg-[#ead7fb] text-[9px] text-[#7e22ce]">{p.i}</span>
+                <div className="leading-tight">
+                  <div className="text-[10px] font-medium text-[#2e1065]">{p.t}</div>
+                  <div className="text-[8px] text-[#6b7280]">{p.d}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Chrome>
+      <span className="sr-only">{title}</span>
+    </Scaled>
+  );
+}
+
+/* ── AI build projects: the real tool or product screen, not an icon row ── */
+function Window({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="absolute inset-0 bg-[#0d1117] font-sans">
+      <div className="flex items-center gap-1.5 border-b border-white/10 bg-[#161b22] px-3 py-1.5">
+        <span className="h-2 w-2 rounded-full bg-[#ff5f57]" />
+        <span className="h-2 w-2 rounded-full bg-[#febc2e]" />
+        <span className="h-2 w-2 rounded-full bg-[#28c840]" />
+        <span className="ml-3 text-[9px] text-white/50">{title}</span>
+      </div>
+      <div className="absolute inset-x-0 bottom-0 top-[27px] overflow-hidden">{children}</div>
+    </div>
+  );
+}
+
+export function HealthChatSite({ title }: MockProps) {
+  return (
+    <Scaled>
+      <Chrome url="carewell-clinic.example/assistant">
+        <div className="grid h-full grid-cols-[34%_1fr]">
+          <div className="border-r border-[#d9ece9] bg-[#f0f9f8] p-4">
+            <div className="flex items-center gap-1.5">
+              <span className="grid h-6 w-6 place-items-center rounded-lg bg-[#0f766e] text-[11px] text-white">+</span>
+              <span className="text-[12px] font-semibold text-[#134e4a]">CareWell</span>
+            </div>
+            <div className="mt-4 text-[8px] uppercase tracking-[0.18em] text-[#5b8b87]">Ask about</div>
+            {["Opening hours", "First visit", "Insurance", "Preparing for tests", "Book an appointment"].map((t, i) => (
+              <div
+                key={t}
+                className={`mt-1 rounded-md px-2 py-1.5 text-[9.5px] ${i === 1 ? "bg-white font-medium text-[#134e4a] shadow-sm" : "text-[#3f6f6b]"}`}
+              >
+                {t}
+              </div>
+            ))}
+            <div className="mt-4 rounded-md bg-[#fff7ed] p-2 text-[8px] leading-snug text-[#9a3412]">
+              For emergencies call your local emergency number. This assistant does not give medical advice.
+            </div>
+          </div>
+
+          <div className="flex flex-col p-4">
+            <div className="self-end rounded-2xl rounded-br-sm bg-[#0f766e] px-3 py-1.5 text-[10.5px] text-white">
+              What should I bring to my first visit?
+            </div>
+            <div className="mt-3 max-w-[92%] rounded-2xl rounded-bl-sm bg-[#f0f9f8] px-3 py-2 text-[10.5px] leading-[1.55] text-[#134e4a]">
+              Please bring a photo ID, your insurance card and any recent reports or prescriptions. Arrive ten minutes
+              early so we can finish your registration.
+              <div className="mt-1.5 flex items-center gap-1 text-[8.5px] text-[#5b8b87]">
+                <span className="rounded bg-white px-1 py-0.5">Source: New patient guide</span>
+              </div>
+            </div>
+            <div className="mt-2 flex gap-1.5">
+              {["Book a visit", "Talk to the team"].map((t) => (
+                <span key={t} className="rounded-full border border-[#0f766e]/40 px-2.5 py-1 text-[9px] font-medium text-[#0f766e]">
+                  {t}
+                </span>
+              ))}
+            </div>
+            <div className="mt-auto flex items-center gap-2 rounded-full border border-[#cfe5e2] px-3 py-1.5 text-[10px] text-[#6b8f8b]">
+              Type your question
+              <span className="ml-auto grid h-5 w-5 place-items-center rounded-full bg-[#0f766e] text-[9px] text-white">&uarr;</span>
+            </div>
+          </div>
+        </div>
+      </Chrome>
+      <span className="sr-only">{title}</span>
+    </Scaled>
+  );
+}
+
+export function LangChainCode({ title }: MockProps) {
+  const lines = [
+    [["from", "k"], [" langchain ", "p"], ["import", "k"], [" ", "p"], ["hub", "p"]],
+    [["retriever", "v"], [" = ", "p"], ["vectorstore", "v"], [".as_retriever(", "p"], ["k", "v"], ["=", "p"], ["4", "n"], [")", "p"]],
+    [["prompt", "v"], [" = ", "p"], ["ChatPromptTemplate", "f"], [".from_messages([", "p"]],
+    [["    (", "p"], ['"system"', "s"], [", ", "p"], ['"Answer only from the context."', "s"], ["),", "p"]],
+    [["    (", "p"], ['"human"', "s"], [", ", "p"], ['"{context}\\n\\n{question}"', "s"], [")])", "p"]],
+    [["", "p"]],
+    [["chain", "v"], [" = (", "p"]],
+    [["    {", "p"], ['"context"', "s"], [": retriever, ", "p"], ['"question"', "s"], [": ", "p"], ["RunnablePassthrough", "f"], ["()}", "p"]],
+    [["    | prompt | llm | ", "p"], ["StrOutputParser", "f"], ["()", "p"]],
+    [[")", "p"]],
+  ];
+  const color: Record<string, string> = {
+    k: "text-[#ff7b72]",
+    p: "text-[#c9d1d9]",
+    v: "text-[#79c0ff]",
+    f: "text-[#d2a8ff]",
+    s: "text-[#a5d6ff]",
+    n: "text-[#79c0ff]",
+  };
+  return (
+    <Scaled>
+      <Window title="rag_chain.py — langchain-app">
+        <div className="grid h-full grid-cols-[1.6fr_1fr]">
+          <div className="p-3 font-mono text-[9.5px] leading-[1.7]">
+            {lines.map((l, i) => (
+              <div key={i} className="flex gap-3 whitespace-pre">
+                <span className="w-3 select-none text-right text-white/25">{i + 1}</span>
+                <span>
+                  {l.map(([t, c], j) => (
+                    <span key={j} className={color[c]}>
+                      {t}
+                    </span>
+                  ))}
+                </span>
+              </div>
+            ))}
+          </div>
+          <div className="border-l border-white/10 bg-[#0b0f14] p-3">
+            <div className="text-[8px] uppercase tracking-[0.18em] text-white/40">Chain trace</div>
+            {[
+              ["Retriever", "4 chunks", "bg-[#1f6feb]"],
+              ["Prompt", "context + question", "bg-[#8957e5]"],
+              ["LLM", "streaming", "bg-[#238636]"],
+              ["Parser", "text", "bg-[#9e6a03]"],
+            ].map(([n, d, c]) => (
+              <div key={n} className="mt-2 flex items-center gap-2">
+                <span className={`h-2 w-2 rounded-full ${c}`} />
+                <div className="leading-tight">
+                  <div className="text-[10px] font-medium text-white/90">{n}</div>
+                  <div className="text-[8px] text-white/45">{d}</div>
+                </div>
+                <span className="ml-auto text-[8px] text-[#3fb950]">&#10003;</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Window>
+      <span className="sr-only">{title}</span>
+    </Scaled>
+  );
+}
+
+export function LangGraphView({ title }: MockProps) {
+  const nodes = [
+    { id: "start", x: 40, y: 150, w: 70, l: "START", c: "#334155" },
+    { id: "plan", x: 150, y: 150, w: 80, l: "plan", c: "#4f46e5" },
+    { id: "tool", x: 280, y: 90, w: 90, l: "call_tool", c: "#0891b2" },
+    { id: "check", x: 280, y: 210, w: 90, l: "check", c: "#7c3aed" },
+    { id: "end", x: 420, y: 150, w: 70, l: "END", c: "#16a34a" },
+  ];
+  const mid = (id: string) => {
+    const n = nodes.find((x) => x.id === id)!;
+    return { cx: n.x + n.w / 2, cy: n.y + 12 };
+  };
+  const edge = (a: string, b: string, dash = false) => {
+    const p = mid(a);
+    const q = mid(b);
+    return (
+      <path
+        key={a + b}
+        d={`M${p.cx} ${p.cy} C ${p.cx + 40} ${p.cy}, ${q.cx - 40} ${q.cy}, ${q.cx} ${q.cy}`}
+        fill="none"
+        stroke={dash ? "#f59e0b" : "#64748b"}
+        strokeWidth="1.5"
+        strokeDasharray={dash ? "4 3" : undefined}
+        markerEnd="url(#lg-arrow)"
+      />
+    );
+  };
+  return (
+    <Scaled>
+      <Window title="Agent graph — langgraph-agent">
+        <div className="grid h-full grid-cols-[1.7fr_1fr]">
+          <div className="relative bg-[#0b1020]">
+            <div aria-hidden className="absolute inset-0 grid-pattern opacity-20" />
+            <svg viewBox="0 0 520 290" className="absolute inset-0 h-full w-full" aria-hidden>
+              <defs>
+                <marker id="lg-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0 0 L8 4 L0 8 Z" fill="#94a3b8" />
+                </marker>
+              </defs>
+              {edge("start", "plan")}
+              {edge("plan", "tool")}
+              {edge("tool", "check")}
+              {edge("check", "end")}
+              {edge("check", "plan", true)}
+              {nodes.map((n) => (
+                <g key={n.id}>
+                  <rect x={n.x} y={n.y} width={n.w} height="24" rx="12" fill={n.c} />
+                  <text x={n.x + n.w / 2} y={n.y + 16} textAnchor="middle" fontSize="11" fill="#fff" fontFamily="monospace">
+                    {n.l}
+                  </text>
+                </g>
+              ))}
+              <text x="205" y="258" fontSize="9" fill="#f59e0b" fontFamily="monospace">
+                not done: retry
+              </text>
+            </svg>
+          </div>
+          <div className="border-l border-white/10 bg-[#0d1117] p-3 font-mono text-[9px] leading-[1.6] text-white/70">
+            <div className="text-[8px] uppercase tracking-[0.18em] text-white/40">Run state</div>
+            <div className="mt-1.5 text-[#79c0ff]">step 1 &rarr; plan</div>
+            <div className="text-[#7ee787]">step 2 &rarr; call_tool(search)</div>
+            <div className="text-[#d2a8ff]">step 3 &rarr; check: incomplete</div>
+            <div className="text-[#79c0ff]">step 4 &rarr; plan</div>
+            <div className="text-[#7ee787]">step 5 &rarr; call_tool(fetch)</div>
+            <div className="text-[#d2a8ff]">step 6 &rarr; check: ok</div>
+            <div className="mt-1.5 rounded bg-[#16a34a]/20 px-1.5 py-1 text-[#7ee787]">finished &middot; 6 steps</div>
+          </div>
+        </div>
+      </Window>
+      <span className="sr-only">{title}</span>
+    </Scaled>
+  );
+}
+
+export function FastApiDocs({ title }: MockProps) {
+  const routes = [
+    { m: "POST", p: "/chat", d: "Stream a chat reply", c: "#49cc90" },
+    { m: "POST", p: "/agent/run", d: "Start an agent run", c: "#49cc90" },
+    { m: "GET", p: "/documents", d: "List indexed documents", c: "#61affe" },
+    { m: "DELETE", p: "/documents/{id}", d: "Remove a document", c: "#f93e3e" },
+    { m: "GET", p: "/health", d: "Service status", c: "#61affe" },
+  ];
+  return (
+    <Scaled>
+      <Chrome url="api.example.com/docs">
+        <div className="bg-[#fafafa] px-5 py-3">
+          <div className="flex items-center gap-2">
+            <span className="text-[15px] font-semibold text-[#3b4151]">AI Backend</span>
+            <span className="rounded bg-[#7d8492] px-1 text-[8px] font-semibold text-white">0.1.0</span>
+            <span className="rounded bg-[#89bf04] px-1 text-[8px] font-semibold text-white">OAS 3.1</span>
+            <span className="ml-auto rounded border border-[#49cc90] px-2 py-0.5 text-[9px] font-medium text-[#49cc90]">
+              Authorize
+            </span>
+          </div>
+          <div className="mt-3 border-b border-[#d8dde7] pb-1 text-[11px] font-semibold text-[#3b4151]">chat</div>
+          <div className="mt-2 space-y-1.5">
+            {routes.map((r) => (
+              <div
+                key={r.p}
+                className="flex items-center gap-2 rounded border px-2 py-1.5"
+                style={{ borderColor: r.c, background: `${r.c}1a` }}
+              >
+                <span className="w-12 rounded py-0.5 text-center text-[9px] font-bold text-white" style={{ background: r.c }}>
+                  {r.m}
+                </span>
+                <span className="font-mono text-[10px] font-semibold text-[#3b4151]">{r.p}</span>
+                <span className="ml-1 text-[9px] text-[#3b4151]/70">{r.d}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Chrome>
+      <span className="sr-only">{title}</span>
+    </Scaled>
   );
 }

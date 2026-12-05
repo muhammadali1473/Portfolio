@@ -35,7 +35,7 @@ export function WorkCard({
     <>
       <div className="relative overflow-hidden bg-neutral-200 shadow-[0_24px_40px_-28px_rgba(37,34,31,0.55)]">
         <div
-          className="origin-center grayscale-[0.8] contrast-[0.96] transition-[filter,transform] duration-700 ease-out group-hover:scale-[1.04] group-hover:grayscale-0 group-hover:contrast-100 group-focus-visible:grayscale-0 [@media(hover:none)]:grayscale-0 [&>div]:rounded-none [&>div]:border-0"
+          className="origin-center grayscale-[0.15] contrast-[0.98] transition-[filter,transform] duration-700 ease-out group-hover:scale-[1.04] group-hover:grayscale-0 group-hover:contrast-100 group-focus-visible:grayscale-0 [@media(hover:none)]:grayscale-0 [&>div]:rounded-none [&>div]:border-0"
         >
           <ProjectThumb slug={p.thumb} title={p.title} image={p.image} />
         </div>

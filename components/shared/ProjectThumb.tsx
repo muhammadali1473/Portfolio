@@ -13,7 +13,18 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SocialAutomationThumb } from "@/components/portfolio/SocialAutomationThumb";
-import { AeoMock, ClaudeDesignMock, SeoMock } from "@/components/shared/ServiceMocks";
+import {
+  AeoMock,
+  ClaudeDesignMock,
+  CoachingSite,
+  FastApiDocs,
+  HealthChatSite,
+  LangChainCode,
+  LangGraphView,
+  RealEstateSite,
+  SeoMock,
+  TherapySite,
+} from "@/components/shared/ServiceMocks";
 
 /*
  * Each project gets a bespoke branded mockup that looks like a miniature
@@ -85,12 +96,20 @@ function mockFor(slug: string, title: string) {
       return <SeoMock title={title} />;
     case "aeo":
       return <AeoMock title={title} />;
+    case "health-chatbot":
+      return <HealthChatSite title={title} />;
+    case "langchain":
+      return <LangChainCode title={title} />;
+    case "langgraph":
+      return <LangGraphView title={title} />;
+    case "fastapi":
+      return <FastApiDocs title={title} />;
     case "dubai-real-estate":
-      return <RealEstateConceptMock title={title} />;
+      return <RealEstateSite title={title} />;
     case "therapy-portal":
-      return <TherapyConceptMock title={title} />;
+      return <TherapySite title={title} />;
     case "spiritual-coaching":
-      return <CoachingConceptMock title={title} />;
+      return <CoachingSite title={title} />;
     default:
       return <GenericMock title={title} />;
   }
