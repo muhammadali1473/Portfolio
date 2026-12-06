@@ -22,6 +22,7 @@ import {
   HuggingFaceSpace,
   LangChainCode,
   LangGraphView,
+  LeadScraper,
   ModelLab,
   OllamaLocal,
   RealEstateSite,
@@ -85,6 +86,8 @@ function mockFor(slug: string, title: string) {
       return <ChatbotMock title={title} />;
     case "rag-chatbot":
       return <RagChatbotMock title={title} />;
+    case "lead-scraper":
+      return <LeadScraper title={title} />;
     case "lead-crm":
       return <LeadCrmMock title={title} />;
     case "social-automation":

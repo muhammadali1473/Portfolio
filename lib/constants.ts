@@ -359,6 +359,29 @@ export const PROJECTS: Project[] = [
     image: "/project-x-mcp-builder.png",
   },
   {
+    id: "lead-scraper",
+    title: "Web Scraping & Social Lead Finder",
+    summary:
+      "Scrapes websites, Google Maps and social profiles to build a clean, scored list of leads, with contact details, ready to export.",
+    description:
+      "A scraping pipeline that collects business and people data from public websites, Google Maps and social platforms, removes duplicates, enriches each record with contact details and a 1–10 fit score, and exports a ready-to-use lead list.",
+    story:
+      "Finding leads by hand means opening hundreds of tabs and copying details into a sheet. This project does that work automatically: it searches a niche and location across public sources, pulls names, websites, emails and social profiles, removes duplicates, and scores each lead against the client's ideal customer. The output is a clean list the sales team can start calling the same day.",
+    tech: ["Python", "Playwright", "Apify", "Claude"],
+    status: "shipped",
+    outcome: "Delivers clean, scored lead lists on demand",
+    client: "Personal / OSS",
+    role: "Solo developer",
+    delivered: "Shipped",
+    category: "Product",
+    thumb: "lead-scraper",
+    caseStudy: {
+      problem: "Building a lead list by hand meant hundreds of open tabs and copy-pasting into a spreadsheet.",
+      solution: "A scraper that searches a niche and location across public websites, Google Maps and social profiles, removes duplicates, finds contact details and scores each lead against the ideal customer.",
+      result: ["A clean, scored list ready to export", "Duplicates removed automatically", "Hours of manual research cut to minutes"],
+    },
+  },
+  {
     id: "ai-chatbot",
     title: "AI Chatbot — Groq + LangChain",
     summary:
@@ -1046,6 +1069,7 @@ export const VALUES_ICON = Sparkles;
  *  proof on the page. */
 export const FEATURED_PROJECTS = [
   "msn-developments",
+  "lead-scraper",
   "ere-group",
   "shario",
   "shahid-nawaz",

@@ -973,3 +973,81 @@ export function ModelLab({ title }: MockProps) {
     </Scaled>
   );
 }
+
+/* ── Web scraping + social lead finder ──────────────────────────────────── */
+export function LeadScraper({ title }: MockProps) {
+  const sources = [
+    { n: "Google Maps", v: 312, c: "#ea4335" },
+    { n: "LinkedIn", v: 148, c: "#0a66c2" },
+    { n: "Instagram", v: 96, c: "#c13584" },
+    { n: "Facebook", v: 64, c: "#1877f2" },
+  ];
+  const leads = [
+    { n: "Harbour Dental Clinic", s: "Google Maps", c: "#ea4335", e: "info@harbourdental.example", sc: 9 },
+    { n: "Priya Nair, Ops Director", s: "LinkedIn", c: "#0a66c2", e: "verified email", sc: 8 },
+    { n: "@urbanfit.studio", s: "Instagram", c: "#c13584", e: "bio link + email", sc: 8 },
+    { n: "Bright Path Tutors", s: "Facebook", c: "#1877f2", e: "+44 20 7946 0xxx", sc: 7 },
+    { n: "Greenleaf Landscaping", s: "Google Maps", c: "#ea4335", e: "hello@greenleaf.example", sc: 6 },
+  ];
+  return (
+    <Scaled>
+      <Chrome url="leads.example/scraper">
+        <div className="flex h-full flex-col bg-[#f8fafc] px-5 py-2.5">
+          <div className="flex items-center gap-2">
+            <span className="text-[13px] font-semibold text-[#0f172a]">Lead scraper</span>
+            <span className="flex items-center gap-1 rounded-full bg-[#dcfce7] px-2 py-0.5 text-[9px] font-medium text-[#166534]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#22c55e]" /> Running
+            </span>
+            <span className="ml-1 text-[9px] text-[#64748b]">dental clinics &middot; London</span>
+            <span className="ml-auto rounded-md border border-[#e2e8f0] bg-white px-2 py-0.5 text-[9px] font-medium text-[#334155]">
+              Export CSV
+            </span>
+          </div>
+
+          <div className="mt-2 grid grid-cols-4 gap-2">
+            {sources.map((s) => (
+              <div key={s.n} className="rounded-lg border border-[#e2e8f0] bg-white px-2.5 py-1.5">
+                <div className="flex items-center gap-1 text-[8.5px] text-[#64748b]">
+                  <span className="h-1.5 w-1.5 rounded-full" style={{ background: s.c }} />
+                  {s.n}
+                </div>
+                <div className="text-[15px] font-semibold leading-tight text-[#0f172a]">{s.v}</div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-2 overflow-hidden rounded-lg border border-[#e2e8f0] bg-white">
+            <div className="grid grid-cols-[1.5fr_0.8fr_1.3fr_0.4fr] border-b border-[#e2e8f0] bg-[#f1f5f9] px-3 py-1 text-[8px] font-semibold uppercase tracking-wider text-[#94a3b8]">
+              <span>Lead</span>
+              <span>Source</span>
+              <span>Contact</span>
+              <span className="text-right">Score</span>
+            </div>
+            {leads.map((l) => (
+              <div
+                key={l.n}
+                className="grid grid-cols-[1.5fr_0.8fr_1.3fr_0.4fr] items-center border-b border-[#f1f5f9] px-3 py-[5px] text-[9.5px] last:border-0"
+              >
+                <span className="truncate font-medium text-[#0f172a]">{l.n}</span>
+                <span className="flex items-center gap-1 text-[#475569]">
+                  <span className="h-1.5 w-1.5 rounded-full" style={{ background: l.c }} />
+                  {l.s}
+                </span>
+                <span className="truncate text-[#64748b]">{l.e}</span>
+                <span className="text-right font-semibold" style={{ color: l.sc >= 8 ? "#16a34a" : "#d97706" }}>
+                  {l.sc}/10
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-auto rounded-md bg-[#0f172a] px-3 py-1 font-mono text-[8.5px] text-[#94a3b8]">
+            <span className="text-[#4ade80]">&#10003;</span> 1,204 pages scraped &middot; 620 leads &middot; 38 duplicates
+            removed &middot; 0 blocked
+          </div>
+        </div>
+      </Chrome>
+      <span className="sr-only">{title}</span>
+    </Scaled>
+  );
+}

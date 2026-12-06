@@ -19,10 +19,10 @@ const FILTERS = ["All", "Client", "Open Source", "iOS App"] as const;
 type Filter = (typeof FILTERS)[number];
 const LIMIT = 6;
 
-// Stable sort: projects with a real image first, original order otherwise.
-const ORDERED = [...FEATURED_PROJECTS].sort(
-  (a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image)),
-);
+// Stable sort: projects with a real image (or pinned) first, original order otherwise.
+const PINNED = new Set(["lead-scraper"]);
+const leads = (p: { id: string; image?: string }) => Boolean(p.image) || PINNED.has(p.id);
+const ORDERED = [...FEATURED_PROJECTS].sort((a, b) => Number(leads(b)) - Number(leads(a)));
 
 export function SelectedWork() {
   const [active, setActive] = useState<Filter>("All");
