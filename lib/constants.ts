@@ -375,6 +375,7 @@ export const PROJECTS: Project[] = [
     delivered: "Shipped",
     category: "Product",
     thumb: "lead-scraper",
+    image: "/project-lead-scraper.png",
     caseStudy: {
       problem: "Building a lead list by hand meant hundreds of open tabs and copy-pasting into a spreadsheet.",
       solution: "A scraper that searches a niche and location across public websites, Google Maps and social profiles, removes duplicates, finds contact details and scores each lead against the ideal customer.",
